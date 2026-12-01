@@ -33,6 +33,9 @@ session, taken in order, never reused or renumbered; from another session,
 | #12 | `atm_emit_to` lost an exception raised after an awaited operation | defect, to `atmos-lang` | fixed in `lang` `7e3b7b5`; `uv.atm` back to `atm_emit_to` |
 | #13 | Excerpt, idiomatic: a process ends with the task that holds it (`tst/proc-01.atm:49`) | excerpt of #9 | shown 2026-11-26 |
 | #14 | Excerpt, bad: the timeout of a request needs a `var` and a `set` (`exs/http.atm:57`) | excerpt of #9 | fixed in the language (`lang` `80ed120`, `atmos-lang#132`): `val ok, res = watching ...`; applied here |
+| #15 | Environments loaded only by `--env` (plan of the author, `atmos-lang#158`/`#162`): step 1 here | work | done 2026-12-01 (`3915400`..`2dde039`); the shim `uv.atm` goes at step 3 |
+| #16 | `env.cfg` refuses an absolute path (it is joined to the directory) | remark, to `atmos-lang` | sent 2026-12-01 |
+| #17 | The pair makes a directory for `env-iup` (no `env.atm` there yet, and its prelude has the old tag) | work | open: goes when `env-iup` migrates |
 
 ## #1 The local remote points to `fsantanna/uv`
 
@@ -151,6 +154,23 @@ session, taken in order, never reused or renumbered; from another session,
 - #14 decided by the author on 2026-11-26 (`atmos-lang#132`, `#133`): a
   `watching` gives a boolean before its values, as a `catch`. Applied in
   `exs/http.atm`, `tst/http-01.atm`, and the guide.
+
+## #15 Environments by `--env`
+
+- Step 1 of the plan (relayed by `atmos-lang` on 2026-12-01): `uv.atm` is
+  now `env.atm`, with `env.cfg` (`[pkg=["libuv"]]`); `uv.atm` is a shim
+  (`include "env.atm"`) until step 3. Tests, examples, and documents use
+  `atmos --env=<dir>/`; `make atmos-uv` stays until `lang` drops
+  `make env`. No program here has an `include` left (step 2: nothing to
+  do).
+- The compiler moved from `cebaf47` to `1246d71` in the same run: the
+  prelude is `:prelude.c`, and one `"..." ++ await f(x)` needed
+  parentheses (`tst/tcp-01.atm:13`).
+- `tst/env-secondary.atm`: its primary moved to `tst/env-first/env.atm`,
+  since an environment in the program now comes after those of `--env`.
+- #17: `tst/pair/run.sh` makes `build/pair/iup/` (a copy of `iup.atm`
+  with the new tag, an `env.cfg`, a link to the binaries) while `env-iup`
+  has no `env.atm`; it uses the directory of `env-iup` itself once it has.
 
 ## Standing rules of the author
 
