@@ -1,7 +1,7 @@
 ;; Many connections: N clients, each sends K lines to an echo server in
 ;; the same program and reads each echo. Shows the time, in milliseconds.
 ;;
-;;      ./atmos-uv bench/echo.atm <N> <K>
+;;      atmos --env=./ bench/echo.atm <N> <K>
 
 val N = tonumber(...) || 100
 val K = tonumber((func (_, k) { k })(...)) || 100

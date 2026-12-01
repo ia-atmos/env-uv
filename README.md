@@ -20,15 +20,14 @@ are the tests of this repository.
 
 ## Using
 
-`make` builds `atmos-uv`, the Atmos compiler dedicated to this
-environment, from the compiler in `../lang` (or `make LANG=<dir>`):
+The Atmos compiler takes the directory of this repository as the
+environment of a program (`--env`):
 
 ```
-make
-./atmos-uv prog.atm
+atmos --env=<dir>/env-uv/ prog.atm
 ```
 
-A program is only its code:
+A program is only its code, with no `include` and no flags:
 
 ```
 pin c = await uv.tcp.connect("localhost", 7000)
@@ -36,18 +35,11 @@ await uv.stream.write(c, "hello\n")
 print((await uv.stream.line(c)))
 ```
 
-The plain compiler also works, with the file `uv.atm` included:
+The directory has the binding, [`env.atm`](env.atm), and what its build
+needs, [`env.cfg`](env.cfg): libuv, found with `pkg-config`.
 
-```
-include "uv.atm"
-```
-
-```
-ATMOS_LDFLAGS="-luv" atmos prog.atm
-```
-
-It needs the Atmos compiler and libuv with its headers (`libuv1-dev` in
-Debian and Ubuntu; developed with libuv 1.48).
+It needs the Atmos compiler, `pkg-config`, and libuv with its headers
+(`libuv1-dev` in Debian and Ubuntu; developed with libuv 1.48).
 
 ## Testing
 

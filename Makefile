@@ -1,18 +1,21 @@
-# Builds `atmos-uv`, the Atmos compiler dedicated to this environment:
-# it includes `uv.atm` before every program and links libuv.
+# The environment needs no build: a program runs with the Atmos compiler
+# and this directory (env.atm, env.cfg):
 #
-#   make                    # needs the compiler in ../lang (or LANG=<dir>)
-#   ./atmos-uv prog.atm
-#   make test
+#   atmos --env=<this directory>/ prog.atm
+#   make test               # needs the compiler in ../lang (or LANG=<dir>)
+#
+# `make atmos-uv` still builds the compiler dedicated to this environment
+# (it includes env.atm before every program and links libuv), until the
+# Atmos compiler drops `make env`.
 
 LANG ?= ../lang
 
-atmos-uv: uv.atm $(LANG)/atmos $(LANG)/build/libatmos.a
-	$(MAKE) -C $(LANG) env OUT=$(CURDIR)/atmos-uv ENV=$(CURDIR)/uv.atm ENV_LDFLAGS="-luv"
-
-test: atmos-uv
+test:
 	tst/run.sh
 	tst/pair/run.sh
+
+atmos-uv: env.atm $(LANG)/atmos $(LANG)/build/libatmos.a
+	$(MAKE) -C $(LANG) env OUT=$(CURDIR)/atmos-uv ENV=$(CURDIR)/env.atm ENV_LDFLAGS="-luv"
 
 clean:
 	rm -rf atmos-uv build

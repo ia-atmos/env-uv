@@ -3,8 +3,7 @@
 A tour of the environment by examples. The reference is [api.md](api.md).
 
 ```
-$ make                      # builds ./atmos-uv
-$ ./atmos-uv prog.atm
+$ atmos --env=<dir>/env-uv/ prog.atm
 ```
 
 ## Time
@@ -208,15 +207,12 @@ print("bye")
 ## With a GUI
 
 The network and a GUI of [env-iup](https://github.com/ia-atmos/env-iup)
-live in one program: the GUI is included first, so that it waits for its
+live in one program: the GUI is given first, so that it waits for its
 events and gives the time, and libuv only delivers what is ready at each
 of its steps. A button sends a text to a server, and a label shows the
 answer ([`tst/pair/iup-echo.atm`](../tst/pair/iup-echo.atm)):
 
 ```
-include "iup.atm"
-include "uv.atm"
-
 pin c = await uv.tcp.connect("localhost", 7000)
 loop on :action [h=but] {
     await uv.stream.write(c, iup.get(txt, "VALUE") ++ "\n")
@@ -224,9 +220,13 @@ loop on :action [h=but] {
 }
 ```
 
-It is built with the plain compiler and the flags of both libraries, since
-`atmos-uv` would make libuv the first environment. The network then has
-the latency of a step of the GUI (10ms).
+It is built with the two environments, the GUI first:
+
+```
+$ atmos --env=<dir>/env-iup/ --env=<dir>/env-uv/ prog.atm
+```
+
+The network then has the latency of a step of the GUI (10ms).
 
 ## Errors
 

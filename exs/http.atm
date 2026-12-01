@@ -1,7 +1,7 @@
 ;; A small HTTP server: each connection is a task that reads one request
 ;; and answers it, with a timeout. The pages are in a table.
 ;;
-;;      ./atmos-uv exs/http.atm [port]          (default 8080)
+;;      atmos --env=./ exs/http.atm [port]      (default 8080)
 ;;      curl localhost:8080/hello
 
 val port = tonumber(...) || 8080

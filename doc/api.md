@@ -1,15 +1,15 @@
 # API: env-uv
 
-The binding is the file [`uv.atm`](../uv.atm), over libuv.
-A program runs with `atmos-uv`, the [Atmos](https://github.com/ia-atmos/lang)
-compiler dedicated to this environment, which `make` builds:
+The binding is the file [`env.atm`](../env.atm), over libuv.
+A program runs with the [Atmos](https://github.com/ia-atmos/lang)
+compiler and the directory of this repository as its environment:
 
 ```
-$ ./atmos-uv prog.atm
+$ atmos --env=<dir>/env-uv/ prog.atm
 ```
 
-The plain compiler also works, with `include "uv.atm"` in the program and
-`ATMOS_LDFLAGS="-luv"`.
+The file [`env.cfg`](../env.cfg) says what the build needs: libuv, found
+with `pkg-config`.
 
 Everything lives in the single table `uv`.
 
@@ -270,11 +270,11 @@ other tasks execute while a file is read.
 
 ## Modes
 
-`uv.atm` registers itself with `atmos.env` (manual of Atmos,
+`env.atm` registers itself with `atmos.env` (manual of Atmos,
 "Environments"), and supports both modes:
 
 - **Primary**, when it is the first environment registered, or the only
-  one (always, with `atmos-uv`): each step runs the loop of libuv until
+  one: each step runs the loop of libuv until
   input or the next timer, and gives the time of the loop to the program.
   Alone, it ends the program when nothing can awake it: no timer, and no
   active handle or request of libuv. With secondaries, it waits 10ms at
@@ -284,17 +284,14 @@ other tasks execute while a file is read.
   step only delivers what libuv has ready, with no wait, and the primary
   gives the time. `uv.now()` is still the clock of libuv.
 
-A program with two environments includes the primary first, and is built
-with the plain compiler and the flags of both libraries, since `atmos-uv`
-would include `uv.atm` first:
+A program with two environments gives the primary first:
 
 ```
-include "iup.atm"
-include "uv.atm"
+$ atmos --env=<dir>/env-iup/ --env=<dir>/env-uv/ prog.atm
 ```
 
-The tests `tst/env-secondary.atm` and `tst/env-primary.atm` have the other
-environment written in the test, and `tst/pair/iup-echo.atm` runs under
+The test `tst/env-secondary.atm` has its primary in `tst/env-first/`,
+`tst/env-primary.atm` has its secondary written in the test, and `tst/pair/iup-echo.atm` runs under
 `env-iup`.
 
 The callbacks of libuv emit `:read`, `:accept`, and `:done`, each to the
@@ -303,13 +300,13 @@ program awaits the operations, and never sees these events.
 
 ## Numeric options
 
-`uv.atm` is right in every numeric configuration of the compiler
+`env.atm` is right in every numeric configuration of the compiler
 (`ATMOS_CLOCK=ms`, `ATMOS_INTEGER=32`, `ATMOS_FLOAT=32`, and the three
 together): the tests pass in each. It gives the time in the unit of the
 build. With integers of 32 bits, a size or a position of a file over 2GB
 is a real; with reals of 32 bits too, it is not exact.
 
-The names of C in `uv.atm` have the prefix `uva_` or `UVA_`.
+The names of C in `env.atm` have the prefix `uva_` or `UVA_`.
 `UVA_LOOP` is the loop (`uv_loop_t*`), for native literals of the program
 that call libuv directly.
 
