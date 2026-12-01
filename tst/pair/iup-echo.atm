@@ -3,12 +3,8 @@
 ;; program, and a label shows the answer. Both register with `atmos.env`:
 ;; iup is the primary (it waits and gives the time), uv the secondary.
 ;;
-;; Built with the plain compiler and the two includes, iup first, so that
-;; it is the primary environment and uv the secondary
-;; (see tst/pair/run.sh).
-
-include "../../../env-iup/iup.atm"
-include "../../uv.atm"
+;; Built with the two environments given to the compiler, iup first, so
+;; that it is the primary and uv the secondary (see tst/pair/run.sh).
 
 ;; the server
 task Echo (s) {

@@ -1,7 +1,7 @@
 #!/bin/sh
 # Runs the tests of the pair env-iup + env-uv, with no screen: a program
-# with the two includes (iup first: the primary), under a script of
-# actions of env-iup (its test mode).
+# with the two environments (`--env`, iup first: the primary), under a
+# script of actions of env-iup (its test mode).
 #
 #   tst/pair/run.sh [-u]
 #
@@ -18,14 +18,26 @@ if [ ! -f "$IUP/libiup.so" ] || ! command -v xvfb-run > /dev/null; then
 fi
 OUT=build/pair
 mkdir -p "$OUT"
+
+# The directory of env-iup as an environment. Until it has its own
+# env.atm and env.cfg, one is made here from its iup.atm (with the tag of
+# its prelude as the compiler of today wants it).
+ENV_IUP=$(cd ../env-iup && pwd)
+if [ ! -f "$ENV_IUP/env.atm" ]; then
+    mkdir -p "$OUT/iup"
+    ln -sfn "$IUP" "$OUT/iup/iup"
+    sed 's/^```:prelude$/```:prelude.c/' "$ENV_IUP/iup.atm" > "$OUT/iup/env.atm"
+    echo '[ cc=[inc=["iup/include"]], ld=[dir=["iup"], flags=["-liup"]] ]' \
+        > "$OUT/iup/env.cfg"
+    ENV_IUP=$OUT/iup
+fi
 FAIL=0
 [ "${ASAN:-0}" = "1" ] && export ATMOS_ASAN=1
 for f in tst/pair/*.atm; do
     t=$(basename "$f" .atm)
     script=$(grep -v '^#' "tst/pair/$t.script" | grep -v '^$' | paste -sd";" -)
-    if ! ATMOS_CFLAGS="-I$IUP/include" \
-         ATMOS_LDFLAGS="-L$IUP -liup -Wl,-rpath,$IUP -luv" \
-         "$LANG_DIR/atmos" -o "$OUT/$t" "$f" 2> "$OUT/$t.err"; then
+    if ! "$LANG_DIR/atmos" --env="$ENV_IUP/" --env=./ -o "$OUT/$t" "$f" \
+         2> "$OUT/$t.err"; then
         echo "FAIL pair/$t (build)"; cat "$OUT/$t.err"; FAIL=1; continue
     fi
     GTK_THEME=Adwaita LSAN_OPTIONS=exitcode=0 IUP_ATM_SCRIPT="$script" \
