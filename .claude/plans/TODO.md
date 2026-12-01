@@ -34,7 +34,7 @@ session, taken in order, never reused or renumbered; from another session,
 | #13 | Excerpt, idiomatic: a process ends with the task that holds it (`tst/proc-01.atm:49`) | excerpt of #9 | shown 2026-11-26 |
 | #14 | Excerpt, bad: the timeout of a request needs a `var` and a `set` (`exs/http.atm:57`) | excerpt of #9 | fixed in the language (`lang` `80ed120`, `atmos-lang#132`): `val ok, res = watching ...`; applied here |
 | #15 | Environments loaded only by `--env` (plan of the author, `atmos-lang#158`/`#162`): step 1 here | work | done 2026-12-01 (`3915400`..`2dde039`); the shim `uv.atm` goes at step 3 |
-| #16 | `env.cfg` refuses an absolute path (it is joined to the directory) | remark, to `atmos-lang` | sent 2026-12-01 |
+| #16 | `env.cfg` refuses an absolute path (it is joined to the directory) | remark, to `atmos-lang` | fixed in `lang` `449dbd9`: a path that starts with `/` is taken as it is |
 | #17 | The pair makes a directory for `env-iup` (no `env.atm` there yet, and its prelude has the old tag) | work | open: goes when `env-iup` migrates |
 | #18 | Excerpt, idiomatic: the whole build of the environment is one line of data (`env.cfg:1`) | excerpt of #15 | shown 2026-12-01 |
 | #19 | Excerpt, bad: an `await` inside an expression always takes parentheses (`tst/tcp-01.atm:13`) | excerpt of #15 | shown 2026-12-01; better with a `val` before, or if the language took a bare `await` as the last operand |
