@@ -10,7 +10,7 @@ val ip, port = uv.tcp.addr(srv)
 task Test (id) {
     pin c = await uv.tcp.connect(ip, port)
     await uv.stream.write(c, "hello from " ++ id)
-    print("[client " ++ id ++ "] " ++ await uv.stream.read(c))
+    print("[client " ++ id ++ "] " ++ (await uv.stream.read(c)))
     await 10ms
 }
 spawn Test(1)

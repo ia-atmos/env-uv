@@ -7,12 +7,11 @@
 #   tst/run.sh -u tcp-01    stores the output of the tests
 #   ASAN=0 tst/run.sh       with no sanitizer
 #
-# Uses `atmos-uv`, the compiler dedicated to this environment, which
-# `make` builds from the Atmos compiler in ../lang (or LANG=<dir>).
+# Uses the Atmos compiler in ../lang (or LANG=<dir>), with this directory
+# as the environment (`--env`: env.atm and env.cfg).
 
 cd "$(dirname "$0")/.."
-make -s atmos-uv > /dev/null || exit 1
-ATMOS=./atmos-uv
+ATMOS="${LANG:-../lang}/atmos"
 OUT=build/tst
 mkdir -p "$OUT"
 FAIL=0
@@ -23,7 +22,7 @@ UPDATE=
 # the samples only build: they use fixed ports and long timers
 if [ $# = 0 ]; then
     for f in samples/*.atm; do
-        ATMOS_ASAN= "$ATMOS" -o "$OUT/sample" "$f" 2> "$OUT/sample.err" ||
+        ATMOS_ASAN= "$ATMOS" --env=./ -o "$OUT/sample" "$f" 2> "$OUT/sample.err" ||
             { echo "FAIL $f (build)"; cat "$OUT/sample.err"; FAIL=1; }
     done
     echo "ok   samples (build)"
@@ -31,16 +30,16 @@ fi
 
 TESTS=${*:-$(ls tst/*.atm | xargs -n1 basename | sed 's/\.atm$//')}
 for t in $TESTS; do
-    # a test with another environment first: the plain compiler and the
-    # include, since `atmos-uv` would make uv.atm the first one
+    # a test with another environment first (the primary): its directory
+    # comes before this one
     case $t in
-        env-*) CC1="${LANG:-../lang}/atmos"; L1="-luv" ;;
-        *)     CC1="$ATMOS"; L1= ;;
+        env-secondary) ENVS="--env=tst/env-first/ --env=./" ;;
+        *)             ENVS="--env=./" ;;
     esac
-    if ! ATMOS_LDFLAGS="$L1" "$CC1" -o "$OUT/$t" "tst/$t.atm" 2> "$OUT/$t.err"; then
+    if ! "$ATMOS" $ENVS -o "$OUT/$t" "tst/$t.atm" 2> "$OUT/$t.err"; then
         echo "FAIL $t (build)"; cat "$OUT/$t.err"; FAIL=1; continue
     fi
-    (cd tst && timeout 20 "../$OUT/$t"; echo "exit $?") 2>&1 | sed 's/0x[0-9a-f]*/0x?/g; s|[^ ]*uv.atm:[0-9]*|uv.atm:?|g' > "$OUT/$t.out"
+    (cd tst && timeout 20 "../$OUT/$t"; echo "exit $?") 2>&1 | sed 's/0x[0-9a-f]*/0x?/g; s|[^ ]*env.atm:[0-9]*|env.atm:?|g' > "$OUT/$t.out"
     if [ -n "$UPDATE" ]; then
         cp "$OUT/$t.out" "tst/$t.out"; echo "new  $t"
     elif diff -u "tst/$t.out" "$OUT/$t.out"; then

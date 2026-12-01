@@ -1,29 +1,8 @@
-;; uv.atm as a secondary environment: the primary is the one below,
-;; registered before the include, which sleeps 1ms per step and gives the
-;; time. The loop of libuv only delivers what is ready. The program is an
-;; echo server and its client, as in any other test.
-;;
-;; Built with the plain compiler and the include (see tst/run.sh).
-
-```:prelude
-#define _POSIX_C_SOURCE 199309L
-#include <time.h>
-```
-
-var steps = 0
-atmos.env([
-    mode = [primary=true],
-    step = func (mode) {
-        if steps == 0 {
-            print("the test is the", mode)
-        }
-        set steps = steps + 1
-        `{ struct timespec ts = { 0, 1000000 }; nanosleep(&ts, NULL); }`
-        `st = atm_emit(a_int(1000));`
-    },
-])
-
-include "../uv.atm"
+;; env.atm as a secondary environment: the primary is tst/env-first/,
+;; given to the compiler before this one (see tst/run.sh), which sleeps 1ms
+;; per step and gives the time. The loop of libuv only delivers what is
+;; ready. The program is an echo server and its client, as in any other
+;; test.
 
 task Echo (s) {
     loop {
