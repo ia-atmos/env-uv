@@ -36,6 +36,8 @@ session, taken in order, never reused or renumbered; from another session,
 | #15 | Environments loaded only by `--env` (plan of the author, `atmos-lang#158`/`#162`): step 1 here | work | done 2026-12-01 (`3915400`..`2dde039`); the shim `uv.atm` goes at step 3 |
 | #16 | `env.cfg` refuses an absolute path (it is joined to the directory) | remark, to `atmos-lang` | sent 2026-12-01 |
 | #17 | The pair makes a directory for `env-iup` (no `env.atm` there yet, and its prelude has the old tag) | work | open: goes when `env-iup` migrates |
+| #18 | Excerpt, idiomatic: the whole build of the environment is one line of data (`env.cfg:1`) | excerpt of #15 | shown 2026-12-01 |
+| #19 | Excerpt, bad: an `await` inside an expression always takes parentheses (`tst/tcp-01.atm:13`) | excerpt of #15 | shown 2026-12-01; better with a `val` before, or if the language took a bare `await` as the last operand |
 
 ## #1 The local remote points to `fsantanna/uv`
 
