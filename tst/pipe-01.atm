@@ -1,9 +1,7 @@
 ;; Pipes: an echo server on a local socket and its client, as with TCP.
 
 val path = "../build/tst/pipe-01.sock"
-do {
-    val _ = catch true { await uv.fs.unlink(path) }      ;; from an old run
-}
+catch true { await uv.fs.unlink(path) }      ;; from an old run
 
 task Echo (s) {
     loop {
