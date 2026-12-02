@@ -52,11 +52,11 @@ watching 0ms {
 print("stat aborted")
 
 ;; two readers of one file
-pin f = await uv.fs.open("../samples/fs-01.txt")
+pin file = await uv.fs.open("../samples/fs-01.txt")
 spawn {
-    await uv.fs.read(f)
+    await uv.fs.read(file)
 }
-print(catch true { await uv.fs.read(f) })
+print(catch true { await uv.fs.read(file) })
 await 20ms
 await uv.fs.unlink("../build/tst/fs-abort.txt")
 print("done")

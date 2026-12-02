@@ -9,9 +9,9 @@ print(ipa, pa > 0, pa != pb)
 
 ;; a datagram from a to b, and its answer
 spawn {
-    val d = await uv.udp.recv(b)
-    print("b got", d@0, d@1, d@2 == pa)
-    await uv.udp.send(b, d@1, d@2, "pong")
+    val m = await uv.udp.recv(b)
+    print("b got", m@0, m@1, m@2 == pa)
+    await uv.udp.send(b, m@1, m@2, "pong")
 }
 await uv.udp.send(a, ipb, pb, "ping")
 val d = await uv.udp.recv(a)

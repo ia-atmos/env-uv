@@ -2,7 +2,7 @@
 
 val path = "../build/tst/pipe-01.sock"
 do {
-    val ok = catch true { await uv.fs.unlink(path) }      ;; from an old run
+    val _ = catch true { await uv.fs.unlink(path) }      ;; from an old run
 }
 
 task Echo (s) {

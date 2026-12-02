@@ -3,7 +3,7 @@
 ;; Test: shows the first and the last lines, not the 10000.
 
 pin f = await uv.fs.open("../samples/fs-01.txt")
-val i = loop i {
+val n = loop i {
     val line = await uv.fs.line(f)
     until line == nil, i
     assert(line == tostring(i+1))
@@ -11,4 +11,4 @@ val i = loop i {
         print("line = " ++ line ++ " [" ++ #line ++ "]")
     }
 }
-assert(i == 10000)
+assert(n == 10000)

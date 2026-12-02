@@ -4,9 +4,9 @@
 
 val path = "../build/tst/fs-06.txt"
 do {
-    pin f = await uv.fs.open(path, "w")
+    pin out = await uv.fs.open(path, "w")
     loop in 20 {
-        await uv.fs.write(f, "abcdefghijklmnopqrstuvwxyz\n")
+        await uv.fs.write(out, "abcdefghijklmnopqrstuvwxyz\n")
     }
 }
 

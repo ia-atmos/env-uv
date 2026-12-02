@@ -6,8 +6,8 @@ do {
     pin p = uv.proc.spawn("sh", ["-c", "echo out; echo err >&2; exit 3"])
     print("stdout", (await uv.stream.line(p.stdout)))
     print("stderr", (await uv.stream.line(p.stderr)))
-    val e = await uv.proc.wait(p.proc)
-    print("code", e.code, e.signal)
+    val r = await uv.proc.wait(p.proc)
+    print("code", r.code, r.signal)
 }
 
 ;; the input: lines in, the same lines out, sorted
@@ -28,8 +28,8 @@ do {
     pin p = uv.proc.spawn("sleep", ["10"])
     print("pid", uv.proc.pid(p.proc) > 0)
     uv.proc.kill(p.proc, 9)
-    val e = await uv.proc.wait(p.proc)
-    print("killed", e.signal)
+    val r = await uv.proc.wait(p.proc)
+    print("killed", r.signal)
 }
 
 ;; a directory of its own

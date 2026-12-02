@@ -40,9 +40,9 @@ do {
     pin f = await uv.fs.open("../build/tst/throw-after.txt", "w")
     await uv.fs.write(f, "0123456789\n")
 }
-pin f = await uv.fs.open("../build/tst/throw-after.txt")
+pin file = await uv.fs.open("../build/tst/throw-after.txt")
 val ok4, e4 = catch :error.E2BIG {
-    await uv.fs.line(f, 5)
+    await uv.fs.line(file, 5)
 }
 print("e2big", ok4, e4.name)
 await uv.fs.unlink("../build/tst/throw-after.txt")

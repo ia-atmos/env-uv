@@ -2,9 +2,9 @@
 
 ;; a port with no server
 val port = do {
-    pin srv = uv.tcp.listen("127.0.0.1", 0)
-    val _, p = uv.tcp.addr(srv)
-    p
+    pin s = uv.tcp.listen("127.0.0.1", 0)
+    val _, n = uv.tcp.addr(s)
+    n
 }
 val ok1, e1 = catch :error {
     await uv.tcp.connect("127.0.0.1", port)

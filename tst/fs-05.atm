@@ -7,10 +7,10 @@ val path = "../build/tst/fs-03.txt"
 val abc  = "abcdefghijklmnopqrstuvwxyz\n"
 
 do {
-    pin f = await uv.fs.open(path, "w")
+    pin out = await uv.fs.open(path, "w")
     loop in 20 {
-        val n = await uv.fs.write(f, abc)
-        assert(n == 27)
+        val k = await uv.fs.write(out, abc)
+        assert(k == 27)
     }
 }
 

@@ -31,8 +31,8 @@ print(ok2, e2.name)
 
 ;; the same in a file
 do {
-    pin f = await uv.fs.open("../build/tst/line-max.txt", "w")
-    await uv.fs.write(f, "0123456789\nabc")
+    pin out = await uv.fs.open("../build/tst/line-max.txt", "w")
+    await uv.fs.write(out, "0123456789\nabc")
 }
 pin f = await uv.fs.open("../build/tst/line-max.txt")
 val ok3, e3 = catch :error.E2BIG {
