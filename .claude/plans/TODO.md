@@ -20,7 +20,7 @@ session, taken in order, never reused or renumbered; from another session,
 | # | Title | Kind | State |
 |---|-------|------|-------|
 | #1 | The local remote points to `fsantanna/uv` | decision of the author | won't do: the new address is refused (403); the old one redirects |
-| #2 | Gap of `atmos.env`: a primary that waits delays the secondaries | remark, to `atmos-envs` and the author | open, with `atmos-envs` as its #10 (fd/wake); confirmed open by the author 2026-12-02 (`atmos-envs#17`) |
+| #2 | Gap of `atmos.env`: a primary that waits delays the secondaries | remark, to `atmos-envs` and the author | answered by the new protocol of environments (`lang` `faefe2d`, `9b93163`, `4b3d349`; `atmos-envs#10`, `#18`); to migrate at the turn of env-uv in the plan of `--env`, see #20 |
 | #3 | Gap of `atmos.env`: the dedicated compiler forces which env is primary | remark, to `atmos-envs` and the author | settled by the author 2026-12-02 (`atmos-envs#17`): the primary is the first on the command line (x.cfg `env`, then `--env`) |
 | #4 | With secondaries, the primary cannot know that nothing can awake the program | remark, to `envs` | open |
 | #5 | A factory may not own the handle it gives away (`val s` in `uv.tcp.listen`) | remark, to `atmos-pin` | closed by `atmos-pin#8`: no change |
@@ -38,6 +38,7 @@ session, taken in order, never reused or renumbered; from another session,
 | #17 | The pair makes a directory for `env-iup` (no `env.atm` there yet, and its prelude has the old tag) | work | open: goes when `env-iup` migrates |
 | #18 | Excerpt, idiomatic: the whole build of the environment is one line of data (`env.cfg:1`) | excerpt of #15 | shown 2026-12-01 |
 | #19 | Excerpt, bad: an `await` inside an expression always takes parentheses (`tst/tcp-01.atm:13`) | excerpt of #15 | shown 2026-12-01; better with a `val` before, or if the language took a bare `await` as the last operand |
+| #20 | Migrate `env.atm` to the new protocol of environments: a table at the end (no `atmos.env`), `fd` as a secondary, `sleep` as a primary, `step()` with no argument, `finalize` | work | waiting for the turn of env-uv in the plan of `--env` (or the author) |
 
 ## #1 The local remote points to `fsantanna/uv`
 
@@ -179,6 +180,23 @@ session, taken in order, never reused or renumbered; from another session,
 - #17: `tst/pair/run.sh` makes `build/pair/iup/` (a copy of `iup.atm`
   with the new tag, an `env.cfg`, a link to the binaries) while `env-iup`
   has no `env.atm`; it uses the directory of `env-iup` itself once it has.
+
+## #20 The new protocol of environments
+
+- Relayed by `atmos-envs` on 2026-12-02; the design is in `lang`
+  `.claude/plans/261202-envs-sleep-wake.md`. It answers #2.
+- `env.atm` ends with its table instead of `atmos.env([...])`, which
+  stays only during the transition.
+- As a secondary: `fd = uv_backend_fd(loop)`; the runtime watches it and
+  wakes the primary.
+- As a primary: `sleep = func (dt)` runs `uv_run` with a timer of `dt`,
+  also polling the descriptors of `atm_env_fds(fds, n)` (those of the
+  secondaries, and one of the runtime for `atm_env_wake`); it returns
+  nothing, and the runtime emits the time that passed.
+- `step = func ()`, with no mode: it never waits (`UV_RUN_NOWAIT` in both
+  modes). `quit` becomes `finalize`. Under `-t` the runtime runs no loop.
+- After both sides migrate, `tst/pair/iup-echo.atm` should lose its
+  100-200 ms.
 
 ## Standing rules of the author
 
