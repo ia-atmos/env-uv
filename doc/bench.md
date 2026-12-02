@@ -5,8 +5,11 @@ one program, on the loopback. Each client sends `K` lines and reads each
 echo, with `N x K = 20000` round trips in all cases.
 
 ```
-atmos --env=./ bench/echo.atm 1000 20       # with ATMOS_CFLAGS=-O2
+atmos bench/echo.atm 1000 20
 ```
+
+The file [`bench/echo.cfg`](../bench/echo.cfg) gives the environment and
+`-O2`.
 
 Time in milliseconds, three runs each, libuv 1.48, Linux, one core:
 
