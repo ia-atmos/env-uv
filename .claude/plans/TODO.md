@@ -42,6 +42,9 @@ session, taken in order, never reused or renumbered; from another session,
 | #21 | The new command line of the compiler (`lang` `a4c48e5`, `atmos-cli#39a`): no `ATMOS_*` variables, `--emit`, `--debug`, `x.cfg` | work | done 2026-12-02 (`4ab945f`..`c783abb`); suite with and without ASAN, the pair, and the four numeric options pass |
 | #22 | Excerpt, idiomatic: the program says what its build needs, and the command is only `atmos bench/echo.atm 1000 20` (`bench/echo.cfg:2`) | excerpt of #21 | shown 2026-12-02 |
 | #23 | Excerpt, bad: the test script repeats `--env=./` at each build (`tst/run.sh:26`) | excerpt of #21 | shown 2026-12-02; better with a `.cfg` per directory, but today a `.cfg` serves one program only |
+| #24 | A name is declared only once in a block and in the blocks inside it (`lang` `56abc1b`, `atmos-lang#178`): 16 renames in 10 tests | work | done 2026-12-02; suite with and without ASAN, and the pair, pass |
+| #25 | Excerpt, idiomatic: a value thrown away is `val _` (`tst/pipe-01.atm:5`) | excerpt of #24 | shown 2026-12-02 |
+| #26 | Excerpt, bad: a file written and read again takes two names (`out`, then `f`) in `tst/fs-05.atm:10,17` | excerpt of #24 | shown 2026-12-02; better if the inner block were a function (`write(path)`) whose names stay inside it |
 
 ## #1 The local remote points to `fsantanna/uv`
 
