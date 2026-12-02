@@ -39,6 +39,7 @@ session, taken in order, never reused or renumbered; from another session,
 | #18 | Excerpt, idiomatic: the whole build of the environment is one line of data (`env.cfg:1`) | excerpt of #15 | shown 2026-12-01 |
 | #19 | Excerpt, bad: an `await` inside an expression always takes parentheses (`tst/tcp-01.atm:13`) | excerpt of #15 | shown 2026-12-01; better with a `val` before, or if the language took a bare `await` as the last operand |
 | #20 | Migrate `env.atm` to the new protocol of environments: a table at the end (no `atmos.env`), `fd` as a secondary, `sleep` as a primary, `step()` with no argument, `finalize` | work | waiting for the turn of env-uv in the plan of `--env` (or the author) |
+| #21 | The new command line of the compiler (`lang` `a4c48e5`, `atmos-cli#39a`): no `ATMOS_*` variables, `--emit`, `--debug`, `x.cfg` | work | done 2026-12-02 (`4ab945f`..`c783abb`); suite with and without ASAN, the pair, and the four numeric options pass |
 
 ## #1 The local remote points to `fsantanna/uv`
 
