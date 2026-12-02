@@ -20,12 +20,12 @@ session, taken in order, never reused or renumbered; from another session,
 | # | Title | Kind | State |
 |---|-------|------|-------|
 | #1 | The local remote points to `fsantanna/uv` | decision of the author | won't do: the new address is refused (403); the old one redirects |
-| #2 | Gap of `atmos.env`: a primary that waits delays the secondaries | remark, to `atmos-envs` and the author | sent again 2026-11-22 with a general form (an `fd` per env); with `atmos-envs` |
-| #3 | Gap of `atmos.env`: the dedicated compiler forces which env is primary | remark, to `atmos-envs` and the author | sent again 2026-11-22 (primary-only wins); with `atmos-envs` |
+| #2 | Gap of `atmos.env`: a primary that waits delays the secondaries | remark, to `atmos-envs` and the author | open, with `atmos-envs` as its #10 (fd/wake); confirmed open by the author 2026-12-02 (`atmos-envs#17`) |
+| #3 | Gap of `atmos.env`: the dedicated compiler forces which env is primary | remark, to `atmos-envs` and the author | settled by the author 2026-12-02 (`atmos-envs#17`): the primary is the first on the command line (x.cfg `env`, then `--env`) |
 | #4 | With secondaries, the primary cannot know that nothing can awake the program | remark, to `envs` | open |
 | #5 | A factory may not own the handle it gives away (`val s` in `uv.tcp.listen`) | remark, to `atmos-pin` | closed by `atmos-pin#8`: no change |
 | #6 | The trace of an error in an awaited task lacks the line of the `await` | defect, to `atmos-lang` | fixed: merged in `lang` `61979ce` (`atmos-lang#13`); `fs-00.out` gains the lines |
-| #7 | A test mode by a global in a `test` block of `uv.atm` (`envs` item 58) | work | later |
+| #7 | A test mode by a global in a `test` block of `uv.atm` (`envs` item 58) | work | later; the rule of the author for every environment under `--test` (`atmos-envs#17e`): time from the test, no real waits, functions for what a test cannot emit |
 | #8 | A limit for the buffer of a stream (a line with no end grows forever) | work | done (`b7e5592`) |
 | #9 | UDP, processes, pipes, signals, a small HTTP server | work | done (2026-11-20, `39b2e1c`..`7fe8470`) |
 | #10 | Not tested: IPv6 (the container has none), the Mac, Windows | remark | open |
@@ -66,6 +66,12 @@ session, taken in order, never reused or renumbered; from another session,
   2026-11-22: #3a, the runtime picks the primary after the main chunk (an
   env that supports only `primary` wins); #3b, `mode.prefer`.
   Recommended: #3a.
+- 2026-12-02, decisions of the author (`atmos-envs#17`, relayed by
+  `atmos-envs`): #3 settled, the order of the command line chooses the
+  primary; `--env=clock` will name the clock of Atmos as a primary-only
+  environment, so that uv runs as a secondary under it
+  (`--env=clock --env=./`): when it exists, a test of that pair here.
+  #2 stays open (`atmos-envs#10`).
 - #4: "true ends the program" is only safe for a primary alone; `uv.atm`
   no longer ends the program when it has secondaries (`env-primary.atm`).
 
