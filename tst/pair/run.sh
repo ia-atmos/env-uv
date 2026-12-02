@@ -32,11 +32,12 @@ if [ ! -f "$ENV_IUP/env.atm" ]; then
     ENV_IUP=$OUT/iup
 fi
 FAIL=0
-[ "${ASAN:-0}" = "1" ] && export ATMOS_ASAN=1
+DEBUG=
+[ "${ASAN:-0}" = "1" ] && DEBUG=--debug=asan
 for f in tst/pair/*.atm; do
     t=$(basename "$f" .atm)
     script=$(grep -v '^#' "tst/pair/$t.script" | grep -v '^$' | paste -sd";" -)
-    if ! "$LANG_DIR/atmos" --env="$ENV_IUP/" --env=./ -o "$OUT/$t" "$f" \
+    if ! "$LANG_DIR/atmos" $DEBUG --env="$ENV_IUP/" --env=./ --emit=exe:"$OUT/$t" "$f" \
          2> "$OUT/$t.err"; then
         echo "FAIL pair/$t (build)"; cat "$OUT/$t.err"; FAIL=1; continue
     fi

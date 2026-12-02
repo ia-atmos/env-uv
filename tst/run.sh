@@ -5,7 +5,7 @@
 #   tst/run.sh              all tests
 #   tst/run.sh tcp-01       some tests only
 #   tst/run.sh -u tcp-01    stores the output of the tests
-#   ASAN=0 tst/run.sh       with no sanitizer
+#   ASAN=0 tst/run.sh       with no sanitizer (else --debug=asan)
 #
 # Uses the Atmos compiler in ../lang (or LANG=<dir>), with this directory
 # as the environment (`--env`: env.atm and env.cfg).
@@ -17,12 +17,13 @@ mkdir -p "$OUT"
 FAIL=0
 UPDATE=
 [ "$1" = "-u" ] && { UPDATE=1; shift; }
-[ "${ASAN:-1}" = "1" ] && export ATMOS_ASAN=1
+DEBUG=
+[ "${ASAN:-1}" = "1" ] && DEBUG=--debug=asan
 
 # the samples only build: they use fixed ports and long timers
 if [ $# = 0 ]; then
     for f in samples/*.atm; do
-        ATMOS_ASAN= "$ATMOS" --env=./ -o "$OUT/sample" "$f" 2> "$OUT/sample.err" ||
+        "$ATMOS" --env=./ --emit=exe:"$OUT/sample" "$f" 2> "$OUT/sample.err" ||
             { echo "FAIL $f (build)"; cat "$OUT/sample.err"; FAIL=1; }
     done
     echo "ok   samples (build)"
@@ -36,7 +37,7 @@ for t in $TESTS; do
         env-secondary) ENVS="--env=tst/env-first/ --env=./" ;;
         *)             ENVS="--env=./" ;;
     esac
-    if ! "$ATMOS" $ENVS -o "$OUT/$t" "tst/$t.atm" 2> "$OUT/$t.err"; then
+    if ! "$ATMOS" $DEBUG $ENVS --emit=exe:"$OUT/$t" "tst/$t.atm" 2> "$OUT/$t.err"; then
         echo "FAIL $t (build)"; cat "$OUT/$t.err"; FAIL=1; continue
     fi
     (cd tst && timeout 20 "../$OUT/$t"; echo "exit $?") 2>&1 | sed 's/0x[0-9a-f]*/0x?/g; s|[^ ]*env.atm:[0-9]*|env.atm:?|g' > "$OUT/$t.out"
