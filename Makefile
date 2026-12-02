@@ -5,8 +5,8 @@
 #   make test               # needs the compiler in ../lang (or LANG=<dir>)
 #
 # `make atmos-uv` still builds the compiler dedicated to this environment
-# (it includes env.atm before every program and links libuv), until the
-# Atmos compiler drops `make env`.
+# (it includes env.atm before every program and links libuv), while the
+# Atmos compiler has `make env`.
 
 LANG ?= ../lang
 
