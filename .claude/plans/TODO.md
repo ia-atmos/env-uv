@@ -33,9 +33,9 @@ session, taken in order, never reused or renumbered; from another session,
 | #12 | `atm_emit_to` lost an exception raised after an awaited operation | defect, to `atmos-lang` | fixed in `lang` `7e3b7b5`; `uv.atm` back to `atm_emit_to` |
 | #13 | Excerpt, idiomatic: a process ends with the task that holds it (`tst/proc-01.atm:49`) | excerpt of #9 | shown 2026-11-26 |
 | #14 | Excerpt, bad: the timeout of a request needs a `var` and a `set` (`exs/http.atm:57`) | excerpt of #9 | fixed in the language (`lang` `80ed120`, `atmos-lang#132`): `val ok, res = watching ...`; applied here |
-| #15 | Environments loaded only by `--env` (plan of the author, `atmos-lang#158`/`#162`): step 1 here | work | done 2026-12-01 (`3915400`..`2dde039`); the shim `uv.atm` goes at step 3 |
+| #15 | Environments loaded only by `--env` (plan of the author, `atmos-lang#158`/`#162`): step 1 here | work | done: step 1 on 2026-12-01 (`3915400`..`2dde039`); step 3 on 2026-12-03, the shim `uv.atm` and the target `atmos-uv` removed |
 | #16 | `env.cfg` refuses an absolute path (it is joined to the directory) | remark, to `atmos-lang` | fixed in `lang` `449dbd9`: a path that starts with `/` is taken as it is |
-| #17 | The pair makes a directory for `env-iup` (no `env.atm` there yet, and its prelude has the old tag) | work | open: goes when `env-iup` migrates |
+| #17 | The pair makes a directory for `env-iup` (no `env.atm` there yet, and its prelude has the old tag) | work | done 2026-12-03: env-iup has its `env.atm` and `env.cfg`; the pair uses them |
 | #18 | Excerpt, idiomatic: the whole build of the environment is one line of data (`env.cfg:1`) | excerpt of #15 | shown 2026-12-01 |
 | #19 | Excerpt, bad: an `await` inside an expression always takes parentheses (`tst/tcp-01.atm:13`) | excerpt of #15 | shown 2026-12-01; better with a `val` before, or if the language took a bare `await` as the last operand |
 | #20 | Migrate `env.atm` to the new protocol of environments: a table at the end (no `atmos.env`), `fd` as a secondary, `sleep` as a primary, `step()` with no argument, `finalize` | work | waiting for the turn of env-uv in the plan of `--env` (or the author) |
