@@ -19,18 +19,7 @@ fi
 OUT=build/pair
 mkdir -p "$OUT"
 
-# The directory of env-iup as an environment. Until it has its own
-# env.atm and env.cfg, one is made here from its iup.atm (with the tag of
-# its prelude as the compiler of today wants it).
 ENV_IUP=$(cd ../env-iup && pwd)
-if [ ! -f "$ENV_IUP/env.atm" ]; then
-    mkdir -p "$OUT/iup"
-    ln -sfn "$IUP" "$OUT/iup/iup"
-    sed 's/^```:prelude$/```:prelude.c/' "$ENV_IUP/iup.atm" > "$OUT/iup/env.atm"
-    echo '[ cc=[inc=["iup/include"]], ld=[dir=["iup"], flags=["-liup"]] ]' \
-        > "$OUT/iup/env.cfg"
-    ENV_IUP=$OUT/iup
-fi
 FAIL=0
 DEBUG=
 [ "${ASAN:-0}" = "1" ] && DEBUG=--debug=asan
