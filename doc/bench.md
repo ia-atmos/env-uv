@@ -40,7 +40,7 @@ exception of that task never reaches its `catch` (the program hangs or
 ends with it). `tst/throw-after.atm` shows it, and the defect was reported
 to the compiler with a program of 30 lines and no libuv.
 
-Until it is fixed, `uv.atm` wakes its tasks with a broadcast and a filter
+Until it is fixed, the binding wakes its tasks with a broadcast and a filter
 again (correct and slower). The numbers of this version are below; the
 numbers above stay as the measure of what the fix will give back.
 
@@ -54,7 +54,7 @@ About 18 times from 10 to 1000, as with the first broadcast.
 
 ## 2026-11-20: the emit to one task again
 
-The runtime fixed the defect (`ia-atmos/lang` `7e3b7b5`), and `uv.atm` wakes
+The runtime fixed the defect (`ia-atmos/lang` `7e3b7b5`), and the binding wakes
 with `atm_emit_to` again; `tst/throw-after.atm` passes.
 
 | N x K | an emit to one task (2026-11-20) |
