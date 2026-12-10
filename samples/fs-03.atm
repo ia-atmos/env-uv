@@ -2,6 +2,8 @@
 ;; Shows a file, read in pieces. The two samples differ in Céu in the
 ;; level (requests and events against `UV_FS_Read_N`); here there is one.
 
+import io
+
 pin f = await uv.fs.open("fs-01.txt")
 loop {
     val buf = await uv.fs.read(f, 511)

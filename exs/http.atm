@@ -4,16 +4,17 @@
 ;;      atmos --env=./ exs/http.atm [port]      (default 8080)
 ;;      curl localhost:8080/hello
 
-val port = tonumber(...) || 8080
+import iter, to, string
 
-val pages = [
-    ["/",      "text/html",  "<h1>Atmos over libuv</h1>\n"],
-    ["/hello", "text/plain", "hello\n"],
-]
+val port = to.number(...) || 8080
 
 func page (path) {
+    pin pages = &[
+        ["/",      "text/html",  "<h1>Atmos over libuv</h1>\n"],
+        ["/hello", "text/plain", "hello\n"],
+    ]
     loop _,p in pages {
-        if p@0 == path {
+        if p@0 ?? path {
             return p
         }
     }
@@ -23,7 +24,7 @@ func page (path) {
 func answer (status, kind, body) {
     "HTTP/1.0 " ++ status ++ "\r\n" ++
     "Content-Type: " ++ kind ++ "\r\n" ++
-    "Content-Length: " ++ #body ++ "\r\n" ++
+    "Content-Length: " ++ to.string(#body) ++ "\r\n" ++
     "Connection: close\r\n\r\n" ++ body
 }
 
@@ -35,12 +36,12 @@ task Request (s) {
     }
     loop {
         val h = await uv.stream.line(s, 8192)
-        until (h == nil) || (h == "") || (h == "\r")
+        until (h == nil) || (h ?? ("")) || (h ?? ("\r"))
     }
     ;; "GET /path HTTP/1.1"
-    val words = string.split(first)
+    pin words = (first, " ") -> iter.slices -> filter \{ #it > 0 } -> vector -> run
     val method, path = words@0, words@1
-    if method != "GET" {
+    if !(method ?? ("GET")) {
         answer("405 Method Not Allowed", "text/plain", "only GET\n")
     } else {
         val p = page(path)
@@ -64,7 +65,7 @@ task Client (pin s) {
 }
 
 pin srv = uv.tcp.listen("0.0.0.0", port)
-print("http://localhost:" ++ port ++ "/")
+print(string.format("http://localhost:%d/", port))
 pin cs = tasks(100)
 loop {
     spawn @cs Client(await uv.tcp.accept(srv))

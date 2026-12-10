@@ -3,7 +3,9 @@
 ;;      atmos --env=./ exs/chat.atm [port]      (default 7000)
 ;;      nc localhost 7000                       (in two or more terminals)
 
-val port = tonumber(...) || 7000
+import to
+
+val port = to.number(...) || 7000
 
 task Client (s, id) {
     par :any {
@@ -17,7 +19,7 @@ task Client (s, id) {
         ;; from the others to this client
         loop e on :msg {
             if e.from != id {
-                await uv.stream.write(s, e.from ++ "> " ++ e.text ++ "\n")
+                await uv.stream.write(s, to.string(e.from) ++ "> " ++ e.text ++ "\n")
             }
         }
     }

@@ -3,8 +3,10 @@
 ;;
 ;;      atmos bench/echo.atm <N> <K>        (bench/echo.cfg: the env, -O2)
 
-val N = tonumber(...) || 100
-val K = tonumber((func (_, k) { k })(...)) || 100
+import to, string
+
+val N = to.number(...) || 100
+val K = to.number((func (_, k) { k })(...)) || 100
 
 task Echo (s) {
     loop {
@@ -21,7 +23,7 @@ spawn uv.tcp.serve(srv, Echo)
 task Client (id) {
     pin c = await uv.tcp.connect(ip, port)
     loop i in K {
-        await uv.stream.write(c, "line " ++ i ++ " of " ++ id ++ "\n")
+        await uv.stream.write(c, string.format("line %d of %d\n", i, id))
         val line = await uv.stream.line(c)
         assert(line != nil)
     }
