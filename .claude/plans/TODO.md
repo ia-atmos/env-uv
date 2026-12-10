@@ -48,7 +48,7 @@ session, taken in order, never reused or renumbered; from another session,
 | #27 | Migration to lang main 7922b93 (`atmos#208`): the new protocol of environments, imports, bytes and tags, ranges, `string.format` | work | done 2026-12-10 (`c9908e9`..`d3a09bc`); suite with and without ASAN, the samples, and the pair pass |
 | #28 | Excerpt, idiomatic: the environment is the table at the end of `env.atm`, with `sleep`, `fd`, and `step.pos` (`env.atm:1799`) | excerpt of #27 | shown 2026-12-10 |
 | #29 | Excerpt, bad: a number in a text needs `string.format` (`tst/pipe-01.atm:27`) | excerpt of #27 | shown 2026-12-10; `"hello " ++ i ++ "\n"` is now an error; better if `++` took a number, as before |
-| #30 | `tst/tcp-08.atm`: which of two clients sees the end of its connection first depends on the time of the system | remark | the input of libuv now comes after the time of its round (`step.pos`, the author's question 2026-12-10), but tcp-08 still varies: the runtime counts microseconds, so the 10ms cycles of the clients drift and their two EOFs come in either order; the test prints in a fixed order; by the session, to be confirmed |
+| #30 | `tst/tcp-08.atm`: which of two clients sees the end of its connection first depends on the time of the system | remark | the input of libuv now comes after the time of its round (`step.pos`, the author's question 2026-12-10), but tcp-08 still varies: the runtime counts microseconds, so the 10ms cycles of the clients drift and their two EOFs come in either order; the test prints in a fixed order; confirmed by the author 2026-12-10 ("Sim") |
 
 ## #1 The local remote points to `fsantanna/uv`
 
