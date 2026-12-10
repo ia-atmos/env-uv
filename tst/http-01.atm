@@ -37,7 +37,7 @@ task Request (s) {
     ;; "GET /path HTTP/1.1"
     pin words = (first, " ") -> iter.slices -> filter \{ #it > 0 } -> vector -> run
     val method, path = words@0, words@1
-    if !(method ?? ("GET")) {
+    if method !? ("GET") {
         answer("405 Method Not Allowed", "text/plain", "only GET\n")
     } else {
         val p = page(path)
