@@ -20,7 +20,7 @@ session, taken in order, never reused or renumbered; from another session,
 | # | Title | Kind | State |
 |---|-------|------|-------|
 | #1 | The local remote points to `fsantanna/uv` | decision of the author | won't do: the new address is refused (403); the old one redirects |
-| #2 | Gap of `atmos.env`: a primary that waits delays the secondaries | remark, to `atmos-envs` and the author | answered by the new protocol of environments (`lang` `faefe2d`, `9b93163`, `4b3d349`; `atmos-envs#10`, `#18`); to migrate at the turn of env-uv in the plan of `--env`, see #20 |
+| #2 | Gap of `atmos.env`: a primary that waits delays the secondaries | remark, to `atmos-envs` and the author | done 2026-12-10: the new protocol (#20); as a secondary, uv gives the descriptor of its loop, and the primary wakes on it |
 | #3 | Gap of `atmos.env`: the dedicated compiler forces which env is primary | remark, to `atmos-envs` and the author | settled by the author 2026-12-02 (`atmos-envs#17`): the primary is the first on the command line (x.cfg `env`, then `--env`) |
 | #4 | With secondaries, the primary cannot know that nothing can awake the program | remark, to `envs` | open |
 | #5 | A factory may not own the handle it gives away (`val s` in `uv.tcp.listen`) | remark, to `atmos-pin` | closed by `atmos-pin#8`: no change |
@@ -38,13 +38,17 @@ session, taken in order, never reused or renumbered; from another session,
 | #17 | The pair makes a directory for `env-iup` (no `env.atm` there yet, and its prelude has the old tag) | work | done 2026-12-03: env-iup has its `env.atm` and `env.cfg`; the pair uses them |
 | #18 | Excerpt, idiomatic: the whole build of the environment is one line of data (`env.cfg:1`) | excerpt of #15 | shown 2026-12-01 |
 | #19 | Excerpt, bad: an `await` inside an expression always takes parentheses (`tst/tcp-01.atm:13`) | excerpt of #15 | shown 2026-12-01; better with a `val` before, or if the language took a bare `await` as the last operand |
-| #20 | Migrate `env.atm` to the new protocol of environments: a table at the end (no `atmos.env`), `fd` as a secondary, `sleep` as a primary, `step()` with no argument, `finalize` | work | waiting for the turn of env-uv in the plan of `--env` (or the author) |
+| #20 | Migrate `env.atm` to the new protocol of environments: a table at the end (no `atmos.env`), `fd` as a secondary, `sleep` as a primary, `step()` with no argument, `finalize` | work | done 2026-12-10 (`d3a09bc`), in #27 |
 | #21 | The new command line of the compiler (`lang` `a4c48e5`, `atmos-cli#39a`): no `ATMOS_*` variables, `--emit`, `--debug`, `x.cfg` | work | done 2026-12-02 (`4ab945f`..`c783abb`); suite with and without ASAN, the pair, and the four numeric options pass |
 | #22 | Excerpt, idiomatic: the program says what its build needs, and the command is only `atmos bench/echo.atm 1000 20` (`bench/echo.cfg:2`) | excerpt of #21 | shown 2026-12-02 |
 | #23 | Excerpt, bad: the test script repeats `--env=./` at each build (`tst/run.sh:26`) | excerpt of #21 | shown 2026-12-02; better with a `.cfg` per directory, but today a `.cfg` serves one program only |
 | #24 | A name is declared only once in a block and in the blocks inside it (`lang` `56abc1b`, `atmos-lang#178`): 16 renames in 10 tests | work | done 2026-12-02; suite with and without ASAN, and the pair, pass |
 | #25 | Excerpt, shown as idiomatic but bad: `do { val _ = catch true {...} }` (`tst/pipe-01.atm:5`) | excerpt of #24 | the author asked 2026-12-02 why the `val`: none is needed; now `catch true {...}` as a statement, with no block |
 | #26 | Excerpt, bad: a file written and read again takes two names (`out`, then `f`) in `tst/fs-05.atm:10,17` | excerpt of #24 | shown 2026-12-02; better if the inner block were a function (`write(path)`) whose names stay inside it |
+| #27 | Migration to lang main 7922b93 (`atmos#208`): the new protocol of environments, imports, bytes and tags, ranges, `string.format` | work | done 2026-12-10 (`c9908e9`..`d3a09bc`); suite with and without ASAN, the samples, and the pair pass |
+| #28 | Excerpt, idiomatic: the environment is the table at the end of `env.atm`, with `sleep`, `fd`, and `step.pre` (`env.atm:1799`) | excerpt of #27 | shown 2026-12-10 |
+| #29 | Excerpt, bad: a number in a text needs `string.format` (`tst/pipe-01.atm:25`) | excerpt of #27 | shown 2026-12-10; `"hello " ++ i ++ "\n"` is now an error; better if `++` took a number, as before |
+| #30 | `tst/tcp-08.atm`: which of two clients sees the end of its connection first now depends on the time of the system (the runtime gives the input of a round before its time) | remark | the test prints in a fixed order; by the session, to be confirmed |
 
 ## #1 The local remote points to `fsantanna/uv`
 
