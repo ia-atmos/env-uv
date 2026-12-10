@@ -270,19 +270,20 @@ other tasks execute while a file is read.
 
 ## Modes
 
-`env.atm` registers itself with `atmos.env` (manual of Atmos,
+`env.atm` ends with its table of environment (manual of Atmos,
 "Environments"), and supports both modes:
 
-- **Primary**, when it is the first environment registered, or the only
-  one: each step runs the loop of libuv until
-  input or the next timer, and gives the time of the loop to the program.
-  Alone, it ends the program when nothing can awake it: no timer, and no
-  active handle or request of libuv. With secondaries, it waits 10ms at
-  most per step, so that they run, and only the main chunk ends the
+- **Primary**, when it is the first environment: its `sleep` runs the loop
+  of libuv until input, the next timer, or the input of a secondary (the
+  descriptors of `atm_env_fds`, watched in the loop). Alone, it ends the
+  program when nothing can awake it: no timer, and no active handle or
+  request of libuv. With secondaries, only the main chunk ends the
   program.
-- **Secondary**, when another environment came first, such as a GUI: each
-  step only delivers what libuv has ready, with no wait, and the primary
-  gives the time. `uv.now()` is still the clock of libuv.
+- **Secondary**, when another environment came first, such as a GUI or
+  the clock of Atmos (`--env=clock`): it gives the descriptor of the loop
+  of libuv (`fd`), by which the runtime wakes the primary, and each step
+  only delivers what libuv has ready, with no wait. `uv.now()` is still
+  the clock of libuv.
 
 A program with two environments gives the primary first:
 
@@ -290,9 +291,9 @@ A program with two environments gives the primary first:
 $ atmos --env=<dir>/env-iup/ --env=<dir>/env-uv/ prog.atm
 ```
 
-The test `tst/env-secondary.atm` has its primary in `tst/env-first/`,
-`tst/env-primary.atm` has its secondary written in the test, and `tst/pair/iup-echo.atm` runs under
-`env-iup`.
+The test `tst/env-secondary.atm` runs under the clock of Atmos,
+`tst/env-primary.atm` has its secondary in `tst/env-second/`, and
+`tst/pair/iup-echo.atm` runs under `env-iup`.
 
 The callbacks of libuv emit `:read`, `:accept`, and `:done`, each to the
 one task that waits for it, inside an operation (`atm_emit_to`): a
