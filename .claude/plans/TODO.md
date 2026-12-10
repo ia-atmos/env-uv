@@ -47,7 +47,7 @@ session, taken in order, never reused or renumbered; from another session,
 | #26 | Excerpt, bad: a file written and read again takes two names (`out`, then `f`) in `tst/fs-05.atm:10,17` | excerpt of #24 | shown 2026-12-02; better if the inner block were a function (`write(path)`) whose names stay inside it |
 | #27 | Migration to lang main 7922b93 (`atmos#208`): the new protocol of environments, imports, bytes and tags, ranges, `string.format` | work | done 2026-12-10 (`c9908e9`..`d3a09bc`); suite with and without ASAN, the samples, and the pair pass |
 | #28 | Excerpt, idiomatic: the environment is the table at the end of `env.atm`, with `sleep`, `fd`, and `step.pre` (`env.atm:1799`) | excerpt of #27 | shown 2026-12-10 |
-| #29 | Excerpt, bad: a number in a text needs `string.format` (`tst/pipe-01.atm:25`) | excerpt of #27 | shown 2026-12-10; `"hello " ++ i ++ "\n"` is now an error; better if `++` took a number, as before |
+| #29 | Excerpt, bad: a number in a text needs `string.format` (`tst/pipe-01.atm:27`) | excerpt of #27 | shown 2026-12-10; `"hello " ++ i ++ "\n"` is now an error; better if `++` took a number, as before |
 | #30 | `tst/tcp-08.atm`: which of two clients sees the end of its connection first now depends on the time of the system (the runtime gives the input of a round before its time) | remark | the test prints in a fixed order; by the session, to be confirmed |
 
 ## #1 The local remote points to `fsantanna/uv`
