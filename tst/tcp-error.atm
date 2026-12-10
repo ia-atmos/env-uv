@@ -9,7 +9,7 @@ val port = do {
 val ok1, e1 = catch :error {
     await uv.tcp.connect("127.0.0.1", port)
 }
-print(ok1, e1.tag, e1.name, e1.msg)
+print(ok1, tag(e1), e1.name, e1.msg)
 
 ;; an invalid address
 val ok2, e2 = catch :error.EINVAL {

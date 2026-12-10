@@ -1,5 +1,7 @@
 ;; Pipes: an echo server on a local socket and its client, as with TCP.
 
+import string
+
 val path = "../build/tst/pipe-01.sock"
 catch true { await uv.fs.unlink(path) }      ;; from an old run
 
@@ -22,7 +24,7 @@ spawn {
 do {
     pin c = await uv.pipe.connect(path)
     loop i in 3 {
-        await uv.stream.write(c, "hello " ++ i ++ "\n")
+        await uv.stream.write(c, string.format("hello %d\n", i))
         print((await uv.stream.line(c)))
     }
 }

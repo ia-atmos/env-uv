@@ -1,6 +1,8 @@
 ;; exs/chat.atm, with three clients in the program: each line that a
 ;; client sends goes to all the others, and so does its leave.
 
+import to
+
 task Client (s, id) {
     par :any {
         loop {
@@ -11,7 +13,7 @@ task Client (s, id) {
     } with {
         loop e on :msg {
             if e.from != id {
-                await uv.stream.write(s, e.from ++ "> " ++ e.text ++ "\n")
+                await uv.stream.write(s, to.string(e.from) ++ "> " ++ e.text ++ "\n")
             }
         }
     }

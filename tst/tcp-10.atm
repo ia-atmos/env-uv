@@ -3,6 +3,8 @@
 ;; terminates.
 ;; Test: as tcp-09, and the client reads lines and checks each one.
 
+import to, string
+
 task Client (client) {
     loop {
         val line = await uv.stream.line(client)
@@ -16,8 +18,8 @@ val ip, port = uv.tcp.addr(srv)
 
 pin tst = spawn {
     var file = ""
-    loop i in (1, 10000) {
-        set file = file ++ i ++ "\n"
+    loop i in (1, 10001) {
+        set file = file ++ string.format("%d\n", i)
     }
     pin c = await uv.tcp.connect(ip, port)
     par :all {
@@ -29,7 +31,7 @@ pin tst = spawn {
             val line = await uv.stream.line(c)
             until line == nil
             set n = n + 1
-            assert(line == tostring(n))
+            assert(line ?? to.string(n))
         }
         print("[test]", n)
     }

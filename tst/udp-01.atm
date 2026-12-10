@@ -1,6 +1,8 @@
 ;; UDP: two sockets on the loopback, a datagram each way, an empty one, the
 ;; abortion of a receive, and the errors.
 
+import string
+
 pin a = uv.udp.bind("127.0.0.1", 0)
 pin b = uv.udp.bind("127.0.0.1", 0)
 val ipa, pa = uv.udp.addr(a)
@@ -19,7 +21,7 @@ print("a got", d@0, d@2 == pb)
 
 ;; the datagrams keep their order and their limits
 loop i in 3 {
-    await uv.udp.send(a, ipb, pb, "msg " ++ i)
+    await uv.udp.send(a, ipb, pb, string.format("msg %d", i))
 }
 await uv.udp.send(a, ipb, pb, "")
 loop in 4 {

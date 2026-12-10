@@ -2,6 +2,8 @@
 ;; The size of a file, and its last 10 bytes.
 ;; Test: the file is the one that fs-05 writes, written here again.
 
+import string
+
 val path = "../build/tst/fs-06.txt"
 do {
     pin out = await uv.fs.open(path, "w")
@@ -15,6 +17,6 @@ val stat = await uv.fs.stat(f)
 assert(stat.size == 540)
 uv.fs.seek(f, stat.size - 10)
 val buf = await uv.fs.read(f, 10)
-print("n = " ++ #buf)
+print(string.format("n = %d", #buf))
 print(">>> " ++ buf)
-assert(buf == "rstuvwxyz\n")
+assert(buf ?? ("rstuvwxyz\n"))

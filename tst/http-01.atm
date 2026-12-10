@@ -2,14 +2,15 @@
 ;; not exist, a method that is not GET, and a client that sends nothing
 ;; (its connection ends at the timeout, here shortened).
 
-val pages = [
-    ["/",      "text/html",  "<h1>Atmos over libuv</h1>\n"],
-    ["/hello", "text/plain", "hello\n"],
-]
+import iter, to
 
 func page (path) {
+    pin pages = &[
+        ["/",      "text/html",  "<h1>Atmos over libuv</h1>\n"],
+        ["/hello", "text/plain", "hello\n"],
+    ]
     loop _,p in pages {
-        if p@0 == path {
+        if p@0 ?? path {
             return p
         }
     }
@@ -19,7 +20,7 @@ func page (path) {
 func answer (status, kind, body) {
     "HTTP/1.0 " ++ status ++ "\r\n" ++
     "Content-Type: " ++ kind ++ "\r\n" ++
-    "Content-Length: " ++ #body ++ "\r\n" ++
+    "Content-Length: " ++ to.string(#body) ++ "\r\n" ++
     "Connection: close\r\n\r\n" ++ body
 }
 
@@ -31,12 +32,12 @@ task Request (s) {
     }
     loop {
         val h = await uv.stream.line(s, 8192)
-        until (h == nil) || (h == "") || (h == "\r")
+        until (h == nil) || (h ?? ("")) || (h ?? ("\r"))
     }
     ;; "GET /path HTTP/1.1"
-    val words = string.split(first)
+    pin words = (first, " ") -> iter.slices -> filter \{ #it > 0 } -> vector -> run
     val method, path = words@0, words@1
-    if method != "GET" {
+    if !(method ?? ("GET")) {
         answer("405 Method Not Allowed", "text/plain", "only GET\n")
     } else {
         val p = page(path)

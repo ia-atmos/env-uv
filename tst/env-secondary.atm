@@ -1,8 +1,10 @@
-;; env.atm as a secondary environment: the primary is tst/env-first/,
-;; given to the compiler before this one (see tst/run.sh), which sleeps 1ms
-;; per step and gives the time. The loop of libuv only delivers what is
-;; ready. The program is an echo server and its client, as in any other
-;; test.
+;; env.atm as a secondary environment, under the clock of Atmos
+;; (`--env=clock --env=./`, see tst/run.sh): the clock waits on the
+;; descriptor of the loop of libuv and gives the time, and each step of
+;; libuv only delivers what is ready. The program is an echo server and
+;; its client, as in any other test.
+
+import string
 
 task Echo (s) {
     loop {
@@ -20,7 +22,7 @@ do {
     pin c = await uv.tcp.connect(ip, port)
     loop i in 3 {
         await 10ms                          ;; a timer of the primary
-        await uv.stream.write(c, "hello " ++ i ++ "\n")
+        await uv.stream.write(c, string.format("hello %d\n", i))
         print((await uv.stream.line(c)))
     }
 }
@@ -37,4 +39,4 @@ watching 20ms {
     await uv.tcp.accept(srv2)
     print("never")
 }
-print("done", steps > 0)
+print("done")

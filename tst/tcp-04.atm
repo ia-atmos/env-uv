@@ -5,6 +5,8 @@
 ;; Test: port 0, 100ms (the original: 10s), and a client for each server,
 ;; which sends two lines in three pieces.
 
+import string
+
 pin srv0 = uv.tcp.listen("127.0.0.1", 0)
 pin srv1 = uv.tcp.listen("127.0.0.1", 0)
 val _, PORT0 = uv.tcp.addr(srv0)
@@ -14,7 +16,7 @@ task Handler0 (client) {
     loop {
         val buf = await uv.stream.read(client)
         until buf == nil
-        print("[handler-0] " ++ #buf)
+        print(string.format("[handler-0] %d", #buf))
         await uv.stream.write(client, buf)
     }
 }
@@ -61,7 +63,7 @@ task Test (port) {
         until buf == nil
         set all = all ++ buf
     }
-    print("[test]", all == "one line\ntwo lines\n")
+    print("[test]", all ?? ("one line\ntwo lines\n"))
 }
 await Test(PORT0)
 await Test(PORT1)

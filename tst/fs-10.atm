@@ -39,6 +39,6 @@ do {
 
 val a = await All(src)
 val b = await All(dst)
-assert(a == b)
+assert(a ?? b)
 print(#b)
 print("DONE")

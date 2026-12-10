@@ -1,6 +1,8 @@
 ;; The echo server and its client in one program, on the loopback.
 ;; The server echoes lines; a client that closes ends its task.
 
+import string
+
 task Client (s) {
     defer {
         print("server: client closed")
@@ -28,7 +30,7 @@ do {
     val _, p = uv.tcp.peer(c)
     print(p == port)
     loop i in 3 {
-        await uv.stream.write(c, "hello " ++ i ++ "\n")
+        await uv.stream.write(c, string.format("hello %d\n", i))
         val line = await uv.stream.line(c)
         print("client: " ++ line)
     }

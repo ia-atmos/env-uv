@@ -34,7 +34,8 @@ for t in $TESTS; do
     # a test with another environment first (the primary): its directory
     # comes before this one
     case $t in
-        env-secondary) ENVS="--env=tst/env-first/ --env=./" ;;
+        env-primary)   ENVS="--env=./ --env=tst/env-second/" ;;
+        env-secondary) ENVS="--env=clock --env=./" ;;
         *)             ENVS="--env=./" ;;
     esac
     if ! "$ATMOS" $DEBUG $ENVS --emit=exe:"$OUT/$t" "tst/$t.atm" 2> "$OUT/$t.err"; then

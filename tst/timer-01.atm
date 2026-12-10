@@ -1,9 +1,11 @@
 ;; ceu-libuv: samples/timer-01.ceu (100ms instead of 1s)
 
+import string
+
 val t0 = uv.now()
 loop i in 5 {
     await 100ms
-    print((i+1) ++ " elapsed...")
+    print(string.format("%d elapsed...", i+1))
 }
 val dt = uv.now() - t0
 print((dt >= 500) && (dt < 600))

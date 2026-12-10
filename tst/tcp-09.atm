@@ -5,6 +5,8 @@
 ;; `cat samples/fs-01.txt | nc localhost 7000`), which sends the numbers
 ;; from 1 to 10000, one per line, and checks what comes back.
 
+import string
+
 task Client (client) {
     loop {
         val buf = await uv.stream.read(client)
@@ -18,8 +20,8 @@ val ip, port = uv.tcp.addr(srv)
 
 pin tst = spawn {
     var file = ""
-    loop i in (1, 10000) {
-        set file = file ++ i ++ "\n"
+    loop i in (1, 10001) {
+        set file = file ++ string.format("%d\n", i)
     }
     pin c = await uv.tcp.connect(ip, port)
     par :all {
@@ -32,7 +34,7 @@ pin tst = spawn {
             until buf == nil
             set all = all ++ buf
         }
-        print("[test]", #all, all == file)
+        print("[test]", #all, all ?? file)
     }
 }
 
