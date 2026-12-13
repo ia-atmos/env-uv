@@ -5,7 +5,7 @@
 ;; Test: port 0, 100ms (the original: 10s), and a client for each server,
 ;; which sends two lines in three pieces.
 
-import string
+import to
 
 pin srv0 = uv.tcp.listen("127.0.0.1", 0)
 pin srv1 = uv.tcp.listen("127.0.0.1", 0)
@@ -16,7 +16,7 @@ task Handler0 (client) {
     loop {
         val buf = await uv.stream.read(client)
         until buf == nil
-        print(string.format("[handler-0] %d", #buf))
+        print(to.stringf("[handler-0] %d", #buf))
         await uv.stream.write(client, buf)
     }
 }

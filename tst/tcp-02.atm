@@ -4,7 +4,7 @@
 ;; program, which are served at the same time. The order among the
 ;; clients is not fixed: each one logs its echoes, shown at the end.
 
-import string
+import to
 
 task Client (client) {
     loop {
@@ -22,7 +22,7 @@ pin log = [[], [], []]
 task Test (id) {
     pin c = await uv.tcp.connect(ip, port)
     loop i in 2 {
-        await uv.stream.write(c, string.format("hello %d from %d", i, id))
+        await uv.stream.write(c, to.stringf("hello %d from %d", i, id))
         set log@id@+ = await uv.stream.read(c)
         await 10ms
     }
@@ -42,6 +42,6 @@ watching 100ms {
 }
 
 loop id,l in log {
-    print(string.format("[test %d]", id), l@0, l@1)
+    print(to.stringf("[test %d]", id), l@0, l@1)
 }
 print("DONE!")

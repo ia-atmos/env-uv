@@ -4,7 +4,7 @@
 ;;      atmos --env=./ exs/http.atm [port]      (default 8080)
 ;;      curl localhost:8080/hello
 
-import iter, to, string
+import iter, to
 
 val port = to.number(...) || 8080
 
@@ -65,7 +65,7 @@ task Client (pin s) {
 }
 
 pin srv = uv.tcp.listen("0.0.0.0", port)
-print(string.format("http://localhost:%d/", port))
+print(to.stringf("http://localhost:%d/", port))
 pin cs = tasks(100)
 loop {
     spawn @cs Client(await uv.tcp.accept(srv))

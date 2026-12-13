@@ -1,8 +1,8 @@
 ;; ceu-libuv: samples/timer-01.ceu
 
-import string
+import to
 
 loop i in (1, 6) {
     await 1s
-    print(string.format("%ds elapsed...", i))
+    print(to.stringf("%ds elapsed...", i))
 }

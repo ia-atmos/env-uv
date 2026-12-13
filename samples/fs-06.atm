@@ -1,13 +1,13 @@
 ;; ceu-libuv: samples/fs-06.ceu
 ;; The last 10 bytes of the file that fs-05 writes.
 
-import string
+import to
 
 pin f = await uv.fs.open("/tmp/fs-03.txt")
 val stat = await uv.fs.stat(f)
 assert(stat.size == 540)
 uv.fs.seek(f, stat.size - 10)
 val buf = await uv.fs.read(f, 10)
-print(string.format("n = %d", #buf))
+print(to.stringf("n = %d", #buf))
 print(">>> " ++ buf)
 assert(buf ?? ("rstuvwxyz\n"))

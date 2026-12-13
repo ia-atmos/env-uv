@@ -2,7 +2,7 @@
 ;; Two parallel "echo" servers, each with its pool of clients.
 ;; Test: port 0, 100ms (the original: 10s), and a client for each server.
 
-import string
+import to
 
 task Client (client) {
     loop {
@@ -29,7 +29,7 @@ pin log = []
 task Test (id, srv) {
     val ip, port = uv.tcp.addr(srv)
     pin c = await uv.tcp.connect(ip, port)
-    await uv.stream.write(c, string.format("hello from %d", id))
+    await uv.stream.write(c, to.stringf("hello from %d", id))
     set log@id = await uv.stream.read(c)
 }
 spawn Test(0, srv1)

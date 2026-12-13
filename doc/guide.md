@@ -2,7 +2,7 @@
 
 A tour of the environment by examples. The reference is [api.md](api.md).
 The examples leave out the `import` of the standard modules they use
-(`string`, `to`), as the manual of Atmos does.
+(`to`), as the manual of Atmos does.
 
 ```
 $ atmos --env=<dir>/env-uv/ prog.atm
@@ -16,7 +16,7 @@ of libuv. Nothing of libuv appears:
 ```
 loop i in (1, 6) {
     await 1s
-    print(string.format("%ds elapsed...", i))
+    print(to.stringf("%ds elapsed...", i))
 }
 ```
 
