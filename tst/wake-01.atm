@@ -1,0 +1,23 @@
+;; An event `:done` of the program is not the end of an operation: the
+;; operation waits for its own wake (the callback of libuv), and the event
+;; of a sibling branch does not end it early (atmos-handle, 2026-12-16).
+
+;; a request (a stat of a file)
+par :any {
+    val st = await uv.fs.stat("../samples/fs-01.txt")
+    print("stat", st.size)
+} with {
+    emit :done
+    print("emitted")
+    await false
+}
+
+;; a signal
+par :any {
+    print("signal", (await uv.signal.wait(10)))
+} with {
+    emit :done
+    print("sent")
+    uv.signal.send(uv.pid(), 10)
+    await false
+}
