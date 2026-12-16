@@ -50,6 +50,9 @@ session, taken in order, never reused or renumbered; from another session,
 | #29 | Excerpt, bad: a number in a text needs `string.format` (`tst/pipe-01.atm:27`) | excerpt of #27 | shown 2026-12-10; `"hello " ++ i ++ "\n"` is now an error; better if `++` took a number, as before |
 | #30 | `tst/tcp-08.atm`: which of two clients sees the end of its connection first depends on the time of the system | remark | the input of libuv now comes after the time of its round (`step.pos`, the author's question 2026-12-10), but tcp-08 still varies: the runtime counts microseconds, so the 10ms cycles of the clients drift and their two EOFs come in either order; the test prints in a fixed order; confirmed by the author 2026-12-10 ("Sim") |
 | #31 | `string.format` becomes `to.stringf` (`lang` `7a60287`, print-open; relayed by `atmos`) | work | done 2026-12-13 (`eba56ba`); suite with and without ASAN, and the pair, pass |
+| #32 | A `:done` emitted by the program ended a request (`uv_req`) or a signal wait early, with no result (reported by `atmos-handle`, 2026-12-16) | defect | fixed 2026-12-16: both loop on their condition, as reads and accepts; test `tst/wake-01.atm` |
+| #33 | Excerpt, idiomatic: an operation tests its condition again at each wake (`env.atm:1381`) | excerpt of #32 | shown 2026-12-16 |
+| #34 | Excerpt, bad: the wake event is a bare tag that any `emit :done` of the program also matches (`env.atm:1383`) | excerpt of #32 | shown 2026-12-16; better if the wake were private to the operation (`atm_emit_to` with a value the program cannot make), so the loop is only for safety |
 
 ## #1 The local remote points to `fsantanna/uv`
 
