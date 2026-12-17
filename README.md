@@ -32,7 +32,7 @@ A program is only its code, with no `include` and no flags:
 ```
 pin c = await uv.tcp.connect("localhost", 7000)
 await uv.stream.write(c, "hello\n")
-print((await uv.stream.line(c)))
+print(await uv.stream.line(c))
 ```
 
 The directory has the binding, [`env.atm`](env.atm), and what its build

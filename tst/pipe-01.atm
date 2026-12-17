@@ -25,7 +25,7 @@ do {
     pin c = await uv.pipe.connect(path)
     loop i in 3 {
         await uv.stream.write(c, to.stringf("hello %d\n", i))
-        print((await uv.stream.line(c)))
+        print(await uv.stream.line(c))
     }
 }
 

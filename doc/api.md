@@ -78,9 +78,8 @@ An operation that waits is a **task**, to be awaited:
 val line = await uv.stream.line(c)
 ```
 
-Since `await T(...)` evaluates to the result of the task and to the task
-itself, enclose it in parentheses to keep only the result:
-`print((await uv.stream.line(c)))`.
+`await` evaluates to the result of the operation:
+`print(await uv.stream.line(c))`.
 
 Aborting the task that awaits aborts the operation:
 
