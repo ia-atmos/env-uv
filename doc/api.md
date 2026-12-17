@@ -294,9 +294,10 @@ The test `tst/env-secondary.atm` runs under the clock of Atmos,
 `tst/env-primary.atm` has its secondary in `tst/env-second/`, and
 `tst/pair/iup-echo.atm` runs under `env-iup`.
 
-The callbacks of libuv emit `:read`, `:accept`, and `:done`, each to the
-one task that waits for it, inside an operation (`atm_emit_to`): a
-program awaits the operations, and never sees these events.
+The callbacks of libuv emit `:read`, `:accept`, and `:done` at the native
+value of the handle or of the request (`atm_emit_to`), where the task
+inside the operation awaits them (`await @r :done`): a program awaits the
+operations, and never sees these events.
 
 ## Numeric options
 
