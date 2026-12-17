@@ -217,7 +217,7 @@ answer ([`tst/pair/iup-echo.atm`](../tst/pair/iup-echo.atm)):
 
 ```
 pin c = await uv.tcp.connect("localhost", 7000)
-loop on :action [h=but] {
+loop on @but :action {
     await uv.stream.write(c, iup.get(txt, "VALUE") ++ "\n")
     iup.set(lbl, "TITLE", (await uv.stream.line(c)))
 }

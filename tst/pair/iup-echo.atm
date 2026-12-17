@@ -31,10 +31,10 @@ pin dlg = iup.new(:dialog, [
 iup.show(dlg)
 
 ;; one connection for the life of the dialog; each click is a round trip
-watching :close [h=dlg] {
+watching @dlg :close {
     pin c = await uv.tcp.connect(ip, port)
     print("connected")
-    loop on :action [h=but] {
+    loop on @but :action {
         await uv.stream.write(c, iup.get(txt, "VALUE") ++ "\n")
         val line = await uv.stream.line(c)
         iup.set(lbl, "TITLE", line)
