@@ -52,9 +52,9 @@ session, taken in order, never reused or renumbered; from another session,
 | #31 | `string.format` becomes `to.stringf` (`lang` `7a60287`, print-open; relayed by `atmos`) | work | done 2026-12-13 (`eba56ba`); suite with and without ASAN, and the pair, pass |
 | #32 | A `:done` emitted by the program ended a request (`uv_req`) or a signal wait early, with no result (reported by `atmos-handle`, 2026-12-16) | defect | fixed 2026-12-16: both loop on their condition, as reads and accepts; test `tst/wake-01.atm` |
 | #33 | Excerpt, idiomatic: an operation tests its condition again at each wake (`env.atm:1382`) | excerpt of #32 | shown 2026-12-16 |
-| #34 | Excerpt, bad: the wake event is a bare tag that any `emit :done` of the program also matches (`env.atm:1384`) | excerpt of #32 | shown 2026-12-16; won't do: the author chose to keep the loop (2026-12-17, "1"); a private wake would change every operation |
-| #35 | `atm_emit_to(native)` from a step loses an exception raised by the woken task when the native is pinned in an outer task | defect, to `atmos-lang` | sent 2026-12-17 with a program of 25 lines and no libuv; fixed by `atmos-lang` on branch nat-exit `dd385b5` (not pushed yet), waiting for the author's merge |
-| #36 | Natives as places (`await @r :done`, `atm_emit_to(r, ...)` from C) for the wakes of libuv (the author, 2026-12-17: "Opção 1") | work | waits for #35: the change is ready (it breaks fs-01 by #35); then measure with `bench/echo.atm` (before: 10x2000 174-189ms, 1000x20 410-554ms) |
+| #34 | Excerpt, bad: the wake event is a bare tag that any `emit :done` of the program also matches (`env.atm:1384`) | excerpt of #32 | done by #36: the wake is at the native value, so an `emit :done` of the program does not reach it; the loop stays |
+| #35 | `atm_emit_to(native)` from a step loses an exception raised by the woken task when the native is pinned in an outer task | defect, to `atmos-lang` | fixed in `lang` `e241fe9` (merged with the author's "sim", 2026-12-17) |
+| #36 | Natives as places (`await @r :done`, `atm_emit_to(r, ...)` from C) for the wakes of libuv (the author, 2026-12-17: "Opção 1") | work | done 2026-12-17; suite with and without ASAN and the pair pass; bench on lang ccc66d9, three runs: 10x2000 183-205ms, 1000x20 399-425ms (the old binding on the same compiler: 179-285ms, 421-940ms) |
 
 ## #1 The local remote points to `fsantanna/uv`
 
