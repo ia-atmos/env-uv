@@ -52,7 +52,7 @@ session, taken in order, never reused or renumbered; from another session,
 | #31 | `string.format` becomes `to.stringf` (`lang` `7a60287`, print-open; relayed by `atmos`) | work | done 2026-12-13 (`eba56ba`); suite with and without ASAN, and the pair, pass |
 | #32 | A `:done` emitted by the program ended a request (`uv_req`) or a signal wait early, with no result (reported by `atmos-handle`, 2026-12-16) | defect | fixed 2026-12-16: both loop on their condition, as reads and accepts; test `tst/wake-01.atm` |
 | #33 | Excerpt, idiomatic: an operation tests its condition again at each wake (`env.atm:1382`) | excerpt of #32 | shown 2026-12-16 |
-| #34 | Excerpt, bad: the wake event is a bare tag that any `emit :done` of the program also matches (`env.atm:1384`) | excerpt of #32 | shown 2026-12-16; better if the wake were private to the operation (`atm_emit_to` with a value the program cannot make), so the loop is only for safety |
+| #34 | Excerpt, bad: the wake event is a bare tag that any `emit :done` of the program also matches (`env.atm:1384`) | excerpt of #32 | shown 2026-12-16; won't do: the author chose to keep the loop (2026-12-17, "1"); a private wake would change every operation |
 
 ## #1 The local remote points to `fsantanna/uv`
 
