@@ -55,6 +55,8 @@ session, taken in order, never reused or renumbered; from another session,
 | #34 | Excerpt, bad: the wake event is a bare tag that any `emit :done` of the program also matches (`env.atm:1384`) | excerpt of #32 | done by #36: the wake is at the native value, so an `emit :done` of the program does not reach it; the loop stays |
 | #35 | `atm_emit_to(native)` from a step loses an exception raised by the woken task when the native is pinned in an outer task | defect, to `atmos-lang` | fixed in `lang` `e241fe9` (merged with the author's "sim", 2026-12-17) |
 | #36 | Natives as places (`await @r :done`, `atm_emit_to(r, ...)` from C) for the wakes of libuv (the author, 2026-12-17: "Opção 1") | work | done 2026-12-17; suite with and without ASAN and the pair pass; bench on lang ccc66d9, three runs: 10x2000 183-205ms, 1000x20 399-425ms (the old binding on the same compiler: 179-285ms, 421-940ms) |
+| #37 | Excerpt, idiomatic: an operation awaits at its own handle, where only its callback reaches (`env.atm:1395`, `await @r :done`) | excerpt of #36 | shown 2026-12-17 |
+| #38 | Excerpt, bad: each struct keeps a copy of its own native value (`AVal self`) only so that its C callback has a place to emit at (`env.atm:251`) | excerpt of #36 | shown 2026-12-17; better if the runtime gave the native value of a C pointer |
 
 ## #1 The local remote points to `fsantanna/uv`
 
