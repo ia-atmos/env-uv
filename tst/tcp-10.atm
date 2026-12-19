@@ -3,7 +3,7 @@
 ;; terminates.
 ;; Test: as tcp-09, and the client reads lines and checks each one.
 
-import to
+import to, is
 
 task Client (client) {
     loop {
@@ -31,7 +31,7 @@ pin tst = spawn {
             val line = await uv.stream.line(c)
             until line == nil
             set n = n + 1
-            assert(line ?? to.string(n))
+            assert(is.deep(line, to.string(n)))
         }
         print("[test]", n)
     }

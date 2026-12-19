@@ -2,13 +2,13 @@
 ;; Reads a file line by line.
 ;; Test: shows the first and the last lines, not the 10000.
 
-import to
+import to, is
 
 pin f = await uv.fs.open("../samples/fs-01.txt")
 val n = loop i {
     val line = await uv.fs.line(f)
     until line == nil, i
-    assert(line ?? to.string(i+1))
+    assert(is.deep(line, to.string(i+1)))
     if (i < 3) || (i >= 9997) {
         print(to.stringf("line = %s [%d]", line, #line))
     }
