@@ -46,3 +46,28 @@ the options, the choice, and why.
   selects what the Atmos code does next. The `var`s of the tests and the
   examples are accumulators and counters of data (bytes read, lines
   echoed), and `off` in `uv_fs_write` is the position written so far.
+
+## D5. An accepted connection, with an await as a statement
+
+- What: the idiom `await-statement` (MUST) forbids
+  `spawn @cs Client(await uv.tcp.accept(srv))`, the form the rules of
+  `pin` had asked for (2026-11-19). With a `val`,
+  `val c = await uv.tcp.accept(srv) ; spawn @cs Client(c)` fails at run
+  time when `Client` pins it: `invalid pin : native named at ...`.
+- Options: (a) `;; idiom-ok await-statement` on each accept; (b) `pin c`
+  and hand it over with `unpin`.
+- Choice: (b), `pin c = await uv.tcp.accept(srv)` then
+  `spawn @cs Client(unpin c)`, in the tests, samples, examples and docs.
+- Why: it keeps both rules, and the move of the connection is explicit.
+  Sent to `atmos` as a note for IDIOMS.md.
+
+## D6. The names of the values that an await gives in a test
+
+- What: `print(await uv.stream.line(c))` became
+  `val line = await ... ; print(line)`. A test that reads several lines
+  in one block needs one name each (a name is declared once in a block).
+- Choice: numbered names (`line2`, `line3`) where the lines are only
+  printed; names of their meaning where they differ (`hello`, `nothing`,
+  `post`, `silent` in `tst/http-01.atm`).
+- Why: the tests print what they read in order; a name per line says no
+  more than its number.
