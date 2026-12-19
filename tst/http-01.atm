@@ -65,7 +65,8 @@ val ip, port = uv.tcp.addr(srv)
 pin cs = tasks(100)
 spawn {
     loop {
-        spawn @cs Client(await uv.tcp.accept(srv))
+        pin conn = await uv.tcp.accept(srv)
+        spawn @cs Client(unpin conn)
     }
 }
 
@@ -81,7 +82,11 @@ task Get (req) {
     all
 }
 
-print(await Get("GET /hello HTTP/1.0\r\nHost: x\r\n\r\n"))
-print(await Get("GET /nothing HTTP/1.0\r\n\r\n"))
-print(await Get("POST / HTTP/1.0\r\n\r\n"))
-print("[" ++ (await Get("")) ++ "]")
+val hello = await Get("GET /hello HTTP/1.0\r\nHost: x\r\n\r\n")
+print(hello)
+val nothing = await Get("GET /nothing HTTP/1.0\r\n\r\n")
+print(nothing)
+val post = await Get("POST / HTTP/1.0\r\n\r\n")
+print(post)
+val silent = await Get("")
+print("[" ++ silent ++ "]")

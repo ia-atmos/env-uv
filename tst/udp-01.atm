@@ -35,7 +35,8 @@ watching 20ms {
     print("never")
 }
 await uv.udp.send(b, ipa, pa, "again")
-print("a got", (await uv.udp.recv(a))@0)
+val d2 = await uv.udp.recv(a)
+print("a got", d2@0)
 
 ;; errors
 val ok1, e1 = catch :error { uv.udp.bind("not an ip", 0) }

@@ -4,8 +4,10 @@
 ;; the output, and the code of exit
 do {
     pin p = uv.proc.spawn("sh", ["-c", "echo out; echo err >&2; exit 3"])
-    print("stdout", (await uv.stream.line(p.stdout)))
-    print("stderr", (await uv.stream.line(p.stderr)))
+    val line3 = await uv.stream.line(p.stdout)
+    print("stdout", line3)
+    val line2 = await uv.stream.line(p.stderr)
+    print("stderr", line2)
     val r = await uv.proc.wait(p.proc)
     print("code", r.code, r.signal)
 }
@@ -20,7 +22,8 @@ do {
         until l == nil
         print("sort", l)
     }
-    print("code", (await uv.proc.wait(p.proc)).code)
+    val end = await uv.proc.wait(p.proc)
+    print("code", end.code)
 }
 
 ;; a signal
@@ -35,7 +38,8 @@ do {
 ;; a directory of its own
 do {
     pin p = uv.proc.spawn("pwd", nil, "/")
-    print("cwd", (await uv.stream.line(p.stdout)))
+    val line = await uv.stream.line(p.stdout)
+    print("cwd", line)
     await uv.proc.wait(p.proc)
 }
 

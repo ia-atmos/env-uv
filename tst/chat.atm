@@ -25,7 +25,8 @@ val ip, port = uv.tcp.addr(srv)
 pin cs = tasks()
 spawn {
     loop id {
-        spawn @cs Client(await uv.tcp.accept(srv), id)
+        pin conn = await uv.tcp.accept(srv)
+        spawn @cs Client(unpin conn, id)
     }
 }
 
@@ -38,11 +39,17 @@ do {
     pin c = await uv.tcp.connect(ip, port)
     await 10ms
     await uv.stream.write(a, "hello\n")
-    print("b", (await uv.stream.line(b)))
-    print("c", (await uv.stream.line(c)))
+    val line7 = await uv.stream.line(b)
+    print("b", line7)
+    val line6 = await uv.stream.line(c)
+    print("c", line6)
     await uv.stream.write(c, "hi\n")
-    print("a", (await uv.stream.line(a)))
-    print("b", (await uv.stream.line(b)))
+    val line5 = await uv.stream.line(a)
+    print("a", line5)
+    val line4 = await uv.stream.line(b)
+    print("b", line4)
 }                               ;; c leaves
-print("a", (await uv.stream.line(a)))
-print("b", (await uv.stream.line(b)))
+val line3 = await uv.stream.line(a)
+print("a", line3)
+val line2 = await uv.stream.line(b)
+print("b", line2)

@@ -21,7 +21,8 @@ print(ip, port > 0)
 pin cs = tasks()
 spawn {
     loop {
-        spawn @cs Client(await uv.tcp.accept(srv))
+        pin conn = await uv.tcp.accept(srv)
+        spawn @cs Client(unpin conn)
     }
 }
 

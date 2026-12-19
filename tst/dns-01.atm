@@ -30,4 +30,5 @@ spawn uv.tcp.serve(srv, Echo)
 
 pin c = await uv.tcp.connect("localhost", port)
 await uv.stream.write(c, "by name\n")
-print(await uv.stream.line(c))
+val line2 = await uv.stream.line(c)
+print(line2)

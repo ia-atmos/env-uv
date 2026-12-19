@@ -15,7 +15,8 @@ task Sender (s) {
 spawn uv.tcp.serve(srv, Sender)
 
 pin c = await uv.tcp.connect(ip, port)
-print(await uv.stream.line(c))
+val line4 = await uv.stream.line(c)
+print(line4)
 val ok, e = catch :error {
     await uv.stream.line(c)
 }
@@ -23,7 +24,8 @@ print(ok, e.name, e.msg)
 
 ;; a limit of its own
 pin c2 = await uv.tcp.connect(ip, port)
-print(await uv.stream.line(c2, 10))
+val line3 = await uv.stream.line(c2, 10)
+print(line3)
 val ok2, e2 = catch :error.E2BIG {
     await uv.stream.line(c2, 1000)
 }
@@ -39,6 +41,8 @@ val ok3, e3 = catch :error.E2BIG {
     await uv.fs.line(f, 5)
 }
 print(ok3, e3.name)
-print(await uv.fs.line(f, 10))
-print(await uv.fs.line(f))
+val line2 = await uv.fs.line(f, 10)
+print(line2)
+val line = await uv.fs.line(f)
+print(line)
 await uv.fs.unlink("../build/tst/line-max.txt")

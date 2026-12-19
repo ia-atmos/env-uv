@@ -37,7 +37,8 @@ print("I will terminate after 100ms...")
 pin cs = tasks(10)
 watching 100ms {
     loop {
-        spawn @cs Client(await uv.tcp.accept(srv))
+        pin conn = await uv.tcp.accept(srv)
+        spawn @cs Client(unpin conn)
     }
 }
 

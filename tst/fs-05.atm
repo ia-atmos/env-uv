@@ -24,5 +24,6 @@ loop {
     assert(is.deep(line ++ "\n", abc))
     set n = n + 1
 }
-print(n, (await uv.fs.stat(f)).size)
+val st = await uv.fs.stat(f)
+print(n, st.size)
 print("DONE")

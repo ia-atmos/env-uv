@@ -14,7 +14,8 @@ par :any {
 
 ;; a signal
 par :any {
-    print("signal", (await uv.signal.wait(10)))
+    val sig = await uv.signal.wait(10)
+    print("signal", sig)
 } with {
     emit :done
     print("sent")

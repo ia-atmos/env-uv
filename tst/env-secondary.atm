@@ -23,7 +23,8 @@ do {
     loop i in 3 {
         await 10ms                          ;; a timer of the primary
         await uv.stream.write(c, to.stringf("hello %d\n", i))
-        print(await uv.stream.line(c))
+        val line2 = await uv.stream.line(c)
+        print(line2)
     }
 }
 

@@ -24,7 +24,8 @@ print("connect aborted")
 ;; the server still gets that connection, which is already closed
 do {
     pin s = await uv.tcp.accept(srv)
-    print("read", (await uv.stream.read(s)))
+    val buf3 = await uv.stream.read(s)
+    print("read", buf3)
 }
 
 ;; read: the client is aborted while it reads, the server sees the end
@@ -40,7 +41,8 @@ do {
     pin s = await uv.tcp.accept(srv)
     await 50ms
     abort t
-    print("line", (await uv.stream.line(s)))
+    val line = await uv.stream.line(s)
+    print("line", line)
 }
 
 ;; a stream is free again after its reader is aborted
@@ -52,7 +54,8 @@ do {
         print("never")
     }
     await uv.stream.write(c, "abc")
-    print("read", (await uv.stream.read(s, 3)))
+    val buf2 = await uv.stream.read(s, 3)
+    print("read", buf2)
 }
 
 ;; write: aborted before it completes, with much data
@@ -87,7 +90,8 @@ do {
     }
     abort cs
     loop i in 3 {
-        print("pool", i, (await uv.stream.read(ss@i)))
+        val buf = await uv.stream.read(ss@i)
+        print("pool", i, buf)
     }
 }
 print("done")
