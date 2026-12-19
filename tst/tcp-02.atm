@@ -12,7 +12,7 @@ task Client (client) {
         until buf == nil
         await uv.stream.write(client, buf)
     }
-    print("[client]: end of file")
+    print "[client]: end of file"
 }
 
 pin srv = uv.tcp.listen("127.0.0.1", 0)
@@ -32,7 +32,7 @@ loop id in 3 {
     spawn @ts Test(id)
 }
 
-print("I will terminate after 100ms...")
+print "I will terminate after 100ms..."
 
 pin cs = tasks(10)
 watching 100ms {
@@ -45,4 +45,4 @@ watching 100ms {
 loop id,l in log {
     print(to.stringf("[test %d]", id), l@0, l@1)
 }
-print("DONE!")
+print "DONE!"

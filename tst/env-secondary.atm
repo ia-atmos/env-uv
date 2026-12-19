@@ -38,6 +38,6 @@ print(ok, e.name)
 pin srv2 = uv.tcp.listen("127.0.0.1", 0)
 watching 20ms {
     await uv.tcp.accept(srv2)
-    print("never")
+    print "never"
 }
-print("done")
+print "done"

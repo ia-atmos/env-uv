@@ -2,6 +2,6 @@
 ;; A file that does not exist: the error is not caught, and the program
 ;; terminates with it.
 
-print("(should generate uncaught exception)")
+print "(should generate uncaught exception)"
 pin f = await uv.fs.open("/non/existent/path")
-print("open ok")
+print "open ok"

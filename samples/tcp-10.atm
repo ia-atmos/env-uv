@@ -11,4 +11,4 @@ loop {
     await uv.stream.write(client, line ++ "\n")
 }
 
-print("DONE!")
+print "DONE!"

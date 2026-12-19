@@ -7,10 +7,10 @@ task Client (client) {
         until buf == nil
         await uv.stream.write(client, buf)
     }
-    print("[error]: end of file")
+    print "[error]: end of file"
 }
 
-print("I will terminate after 10s...")
+print "I will terminate after 10s..."
 
 pin server = uv.tcp.listen("0.0.0.0", 7000)
 pin cs = tasks(10)
@@ -21,4 +21,4 @@ watching 10s {
     }
 }
 
-print("DONE!")
+print "DONE!"

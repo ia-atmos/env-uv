@@ -3,10 +3,10 @@
 ;; differ in Céu (an exception against `UV_FS_Open_Try`); here an error
 ;; is always a throw.
 
-print("(should generate error ENOENT)")
+print "(should generate error ENOENT)"
 val ok, e = catch :error {
     pin f = await uv.fs.open("/non/existent/path")
-    print("open ok")
+    print "open ok"
 }
 if !ok {
     print("open error: " ++ e.name)

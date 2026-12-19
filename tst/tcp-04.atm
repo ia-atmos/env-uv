@@ -37,7 +37,7 @@ task Client (client) {
     } else {
         await Handler1(client)
     }
-    print("[client]: end of file")
+    print "[client]: end of file"
 }
 
 task Server (srv) {
@@ -69,6 +69,6 @@ task Test (port) {
 await Test(PORT0)
 await Test(PORT1)
 
-print("I will terminate after 100ms...")
+print "I will terminate after 100ms..."
 await 100ms
-print("DONE!")
+print "DONE!"

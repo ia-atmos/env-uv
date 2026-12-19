@@ -7,7 +7,7 @@ task Client (client) {
         until buf == nil
         await uv.stream.write(client, buf)
     }
-    print("[client]: end of file")
+    print "[client]: end of file"
 }
 
 task Server (ip, port) {
@@ -22,6 +22,6 @@ task Server (ip, port) {
 spawn Server("0.0.0.0", 7000)
 spawn Server("0.0.0.0", 7001)
 
-print("I will terminate after 10s...")
+print "I will terminate after 10s..."
 await 10s
-print("DONE!")
+print "DONE!"

@@ -9,4 +9,4 @@ do {
         assert(n == 27)
     }
 }
-print("DONE")
+print "DONE"

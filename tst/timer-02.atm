@@ -1,13 +1,13 @@
 ;; ceu-libuv: samples/timer-02.ceu (times divided by 10; the original
 ;; sleeps in a thread between the timers, which is out of this environment)
 
-print(">>> 500ms")
+print ">>> 500ms"
 watching 500ms {
     loop {
         await 100ms
-        print("A")
+        print "A"
         await 50ms
-        print("B")
+        print "B"
     }
 }
-print("<<< 500ms")
+print "<<< 500ms"

@@ -6,7 +6,7 @@ import to
 
 pin server = uv.tcp.listen("0.0.0.0", 7000)
 
-print("I will terminate after two connections...")
+print "I will terminate after two connections..."
 
 loop i in 2 {
     print(to.stringf(">>> %d", i))
@@ -14,11 +14,11 @@ loop i in 2 {
     loop {
         val buf = await uv.stream.read(client)
         if buf == nil {
-            print("[read]: end of file")
+            print "[read]: end of file"
             break
         }
         await uv.stream.write(client, buf)
     }
 }
 
-print("DONE!")
+print "DONE!"

@@ -53,8 +53,8 @@ print(ok, e.name)
 pin t = spawn {
     pin p = uv.proc.spawn("sleep", ["10"])
     await uv.proc.wait(p.proc)
-    print("never")
+    print "never"
 }
 await 20ms
 abort t
-print("aborted")
+print "aborted"

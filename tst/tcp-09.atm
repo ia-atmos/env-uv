@@ -44,4 +44,4 @@ do {
 }                       ;; the connection closes here
 await tst
 
-print("DONE!")
+print "DONE!"

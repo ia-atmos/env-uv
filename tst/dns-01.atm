@@ -15,9 +15,9 @@ print(ok, e ?? :error)
 ;; a lookup that is aborted
 watching 0ms {
     await uv.dns.lookup("localhost")
-    print("never")
+    print "never"
 }
-print("aborted")
+print "aborted"
 
 ;; a connection by name
 task Echo (s) {

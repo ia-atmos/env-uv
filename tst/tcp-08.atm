@@ -31,7 +31,7 @@ pin srv1 = uv.tcp.listen("127.0.0.1", 0)
 val _, port0 = uv.tcp.addr(srv0)
 val _, port1 = uv.tcp.addr(srv1)
 
-print("I will terminate after 100ms...")
+print "I will terminate after 100ms..."
 
 watching 100ms {
     par {
@@ -40,7 +40,7 @@ watching 100ms {
         watching 50ms {
             await uv.tcp.serve(srv1, Handler)
         }
-        print("[server 1] stop")
+        print "[server 1] stop"
     } with {
         await Client(0, port0)
     } with {
@@ -56,4 +56,4 @@ watching 100ms {
     }
 }
 
-print("DONE!")
+print "DONE!"

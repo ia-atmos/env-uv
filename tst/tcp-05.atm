@@ -25,4 +25,4 @@ loop i in 3 {
     print(str)
 }
 
-print("DONE!")
+print "DONE!"

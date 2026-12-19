@@ -24,4 +24,4 @@ loop i in 3 {
     print("[client] " ++ str)
 }
 
-print("DONE!")
+print "DONE!"

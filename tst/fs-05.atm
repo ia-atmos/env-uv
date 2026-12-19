@@ -26,4 +26,4 @@ loop {
 }
 val st = await uv.fs.stat(f)
 print(n, st.size)
-print("DONE")
+print "DONE"

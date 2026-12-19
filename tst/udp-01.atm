@@ -32,7 +32,7 @@ loop in 4 {
 ;; a receive aborted, then the socket is free again
 watching 20ms {
     await uv.udp.recv(a)
-    print("never")
+    print "never"
 }
 await uv.udp.send(b, ipa, pa, "again")
 val d2 = await uv.udp.recv(a)

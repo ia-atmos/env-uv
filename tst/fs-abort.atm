@@ -6,11 +6,11 @@
 do {
     pin t = spawn {
         pin f = await uv.fs.open("../samples/fs-01.txt")
-        print("never")
+        print "never"
     }
     abort t
 }
-print("open aborted")
+print "open aborted"
 
 ;; read
 do {
@@ -18,13 +18,13 @@ do {
         pin f = await uv.fs.open("../samples/fs-01.txt")
         await :go
         await uv.fs.read(f)
-        print("never")
+        print "never"
     }
     await 20ms
     emit :go
     abort t
 }
-print("read aborted")
+print "read aborted"
 
 ;; write, with much data
 do {
@@ -36,20 +36,20 @@ do {
         pin f = await uv.fs.open("../build/tst/fs-abort.txt", "w")
         await :go
         await uv.fs.write(f, big)
-        print("never")
+        print "never"
     }
     await 20ms
     emit :go
     abort t
 }
-print("write aborted")
+print "write aborted"
 
 ;; stat
 watching 0ms {
     await uv.fs.stat("../samples/fs-01.txt")
-    print("never")
+    print "never"
 }
-print("stat aborted")
+print "stat aborted"
 
 ;; two readers of one file
 pin file = await uv.fs.open("../samples/fs-01.txt")
@@ -59,4 +59,4 @@ spawn {
 print(catch true { await uv.fs.read(file) })
 await 20ms
 await uv.fs.unlink("../build/tst/fs-abort.txt")
-print("done")
+print "done"

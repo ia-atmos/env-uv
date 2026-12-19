@@ -5,7 +5,7 @@ import to
 
 task Client (s) {
     defer {
-        print("server: client closed")
+        print "server: client closed"
     }
     loop {
         val line = await uv.stream.line(s)
@@ -37,4 +37,4 @@ do {
     }
 }                       ;; the connection closes here
 await :any cs
-print("done")
+print "done"

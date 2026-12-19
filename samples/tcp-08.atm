@@ -29,7 +29,7 @@ task Client (port) {
     }
 }
 
-print("I will terminate after 10s...")
+print "I will terminate after 10s..."
 
 watching 10s {
     par {
@@ -38,20 +38,20 @@ watching 10s {
         watching 5s {
             await Server("0.0.0.0", 7001)
         }
-        print("[server 7001] stop")
+        print "[server 7001] stop"
     } with {
         await Client(7000)
-        print("[client 7000] stop")
+        print "[client 7000] stop"
     } with {
         await Client(7000)
-        print("[client 7000] stop")
+        print "[client 7000] stop"
     } with {
         await Client(7001)
-        print("[client 7001] stop")
+        print "[client 7001] stop"
     } with {
         await Client(7001)
-        print("[client 7001] stop")
+        print "[client 7001] stop"
     }
 }
 
-print("DONE!")
+print "DONE!"

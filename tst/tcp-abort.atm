@@ -7,19 +7,19 @@ val ip, port = uv.tcp.addr(srv)
 ;; accept: aborted with no connection
 watching 50ms {
     await uv.tcp.accept(srv)
-    print("never")
+    print "never"
 }
-print("accept aborted")
+print "accept aborted"
 
 ;; connect: aborted at once, before the connection is made
 do {
     pin t = spawn {
         pin c = await uv.tcp.connect(ip, port)
-        print("never")
+        print "never"
     }
     abort t
 }
-print("connect aborted")
+print "connect aborted"
 
 ;; the server still gets that connection, which is already closed
 do {
@@ -33,10 +33,10 @@ do {
     pin t = spawn {
         pin c = await uv.tcp.connect(ip, port)
         defer {
-            print("client aborted")
+            print "client aborted"
         }
         await uv.stream.read(c)
-        print("never")
+        print "never"
     }
     pin s = await uv.tcp.accept(srv)
     await 50ms
@@ -51,7 +51,7 @@ do {
     pin s = await uv.tcp.accept(srv)
     watching 50ms {
         await uv.stream.read(s)
-        print("never")
+        print "never"
     }
     await uv.stream.write(c, "abc")
     val buf2 = await uv.stream.read(s, 3)
@@ -69,10 +69,10 @@ do {
     print("bytes", #big)
     pin t = spawn {
         await uv.stream.write(c, big)
-        print("never")
+        print "never"
     }
     abort t
-    print("write aborted")
+    print "write aborted"
 }
 
 ;; a pool of clients, aborted as a whole
@@ -94,4 +94,4 @@ do {
         print("pool", i, buf)
     }
 }
-print("done")
+print "done"

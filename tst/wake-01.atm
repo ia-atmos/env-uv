@@ -8,7 +8,7 @@ par :any {
     print("stat", st.size)
 } with {
     emit :done
-    print("emitted")
+    print "emitted"
     await false
 }
 
@@ -18,7 +18,7 @@ par :any {
     print("signal", sig)
 } with {
     emit :done
-    print("sent")
+    print "sent"
     uv.signal.send(uv.pid(), 10)
     await false
 }

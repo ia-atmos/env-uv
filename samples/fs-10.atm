@@ -15,4 +15,4 @@ loop {
     val n = await uv.fs.write(w, line ++ "\n")
     assert(n == #line + 1)
 }
-print("DONE")
+print "DONE"
