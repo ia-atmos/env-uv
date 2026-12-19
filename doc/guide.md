@@ -87,7 +87,8 @@ task Client (s) {
 pin srv = uv.tcp.listen("0.0.0.0", 7000)
 pin cs  = tasks()
 loop {
-    spawn @cs Client(await uv.tcp.accept(srv))
+    pin c = await uv.tcp.accept(srv)
+    spawn @cs Client(unpin c)
 }
 ```
 
@@ -131,7 +132,8 @@ task Client (s, id) {
 pin srv = uv.tcp.listen("0.0.0.0", 7000)
 pin cs  = tasks()
 loop id {
-    spawn @cs Client(await uv.tcp.accept(srv), id)
+    pin c = await uv.tcp.accept(srv)
+    spawn @cs Client(unpin c, id)
 }
 ```
 
@@ -169,7 +171,8 @@ watching 1s {
         until line == nil
         print(line)
     }
-    print("code", (await uv.proc.wait(p.proc)).code)
+    val end = await uv.proc.wait(p.proc)
+    print("code", end.code)
 }
 ```
 
@@ -219,7 +222,8 @@ answer ([`tst/pair/iup-echo.atm`](../tst/pair/iup-echo.atm)):
 pin c = await uv.tcp.connect("localhost", 7000)
 loop on @but :action {
     await uv.stream.write(c, iup.get(txt, "VALUE") ++ "\n")
-    iup.set(lbl, "TITLE", (await uv.stream.line(c)))
+    val line = await uv.stream.line(c)
+    iup.set(lbl, "TITLE", line)
 }
 ```
 

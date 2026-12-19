@@ -64,8 +64,8 @@ A handle is born unpinned, and the program gives it an owner: a `pin`
 declaration, or a task with a `pin` parameter. A `val` also works, and
 the handle then closes with its last reference. A pinned handle cannot
 leave its block, such as into a task of a pool that lives outside: a
-connection for such a task goes straight from the accept to the task
-(see [`uv.tcp.accept`](#tcp)).
+connection for such a task leaves with `unpin`, which hands it over to the
+task (see [`uv.tcp.accept`](#tcp)).
 
 An operation on a closed handle raises `invalid stream : closed` or
 `invalid file : closed`.
@@ -78,8 +78,8 @@ An operation that waits is a **task**, to be awaited:
 val line = await uv.stream.line(c)
 ```
 
-`await` evaluates to the result of the operation:
-`print(await uv.stream.line(c))`.
+`await` evaluates to the result of the operation, and is a statement of
+its own or the whole right side of a declaration, as above.
 
 Aborting the task that awaits aborts the operation:
 
@@ -174,7 +174,8 @@ task Client (s) {
 pin srv = uv.tcp.listen("0.0.0.0", 7000)
 pin cs  = tasks()
 loop {
-    spawn @cs Client(await uv.tcp.accept(srv))
+    pin c = await uv.tcp.accept(srv)
+    spawn @cs Client(unpin c)
 }
 ```
 

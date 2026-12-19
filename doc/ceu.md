@@ -117,18 +117,18 @@ an activity (something is running while the connection exists); Atmos
 makes explicit that it is a value, which can be returned, stored, and
 passed to a task.
 
-A stream that goes to a task of a pool cannot be pinned where it is
-accepted, since it must outlive that block. It goes straight from the
-accept to the task, which owns it:
+A stream that goes to a task of a pool must outlive the block where it is
+accepted. It is pinned there, and handed over to the task, which owns it,
+with `unpin`:
 
 ```
-spawn @cs Client(await uv.tcp.accept(srv))
+pin c = await uv.tcp.accept(srv)
+spawn @cs Client(unpin c)
 ```
 
 In Céu, the client task accepts its own connection
 (`spawn Client(&server.stream) in cs`), and the stream never crosses a
-block. Here it crosses one, as a value with no owner yet, and the rules
-of the language say who may take it.
+block. Here it crosses one, and `unpin` says so.
 
 ### The end of a stream
 
