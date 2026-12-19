@@ -5,8 +5,8 @@
 
 import to
 
-val N = to.number((func (n) { n })(...)) || 100
-val K = to.number((func (_, k) { k })(...)) || 100
+val N = to.number((\(n) { n })(...)) || 100
+val K = to.number((\(_, k) { k })(...)) || 100
 
 task Echo (s) {
     loop {

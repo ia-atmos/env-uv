@@ -116,17 +116,15 @@ task Client (s, id) {
         loop {
             val line = await uv.stream.line(s)
             until line == nil
-            emit @:global (:msg [from=id, text=line])
+            emit @:global :msg [from=id, text=line]
         }
     } with {
         ;; from the others to this client
-        loop e on :msg {
-            if e.from != id {
-                await uv.stream.write(s, to.string(e.from) ++ "> " ++ e.text ++ "\n")
-            }
+        loop e on :msg -> filter \{ it.from != id } {
+            await uv.stream.write(s, to.string(e.from) ++ "> " ++ e.text ++ "\n")
         }
     }
-    emit @:global (:msg [from=id, text="(left)"])
+    emit @:global :msg [from=id, text="(left)"]
 }
 
 pin srv = uv.tcp.listen("0.0.0.0", 7000)
@@ -206,7 +204,7 @@ par :any {
     pin srv = uv.tcp.listen("0.0.0.0", 7000)
     await uv.tcp.serve(srv, Client)
 }
-print("bye")
+print "bye"
 ```
 
 ## With a GUI
