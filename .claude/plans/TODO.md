@@ -57,6 +57,7 @@ session, taken in order, never reused or renumbered; from another session,
 | #36 | Natives as places (`await @r :done`, `atm_emit_to(r, ...)` from C) for the wakes of libuv (the author, 2026-12-17: "Opção 1") | work | done 2026-12-17; suite with and without ASAN and the pair pass; bench on lang ccc66d9, three runs: 10x2000 183-205ms, 1000x20 399-425ms (the old binding on the same compiler: 179-285ms, 421-940ms) |
 | #37 | Excerpt, idiomatic: an operation awaits at its own handle, where only its callback reaches (`env.atm:1395`, `await @r :done`) | excerpt of #36 | shown 2026-12-17 |
 | #38 | Excerpt, bad: each struct keeps a copy of its own native value (`AVal self`) only so that its C callback has a place to emit at (`env.atm:250`) | excerpt of #36 | shown 2026-12-17; better if the runtime gave the native value of a C pointer |
+| #39 | General review asked by the author via `atmos` (2026-12-19): migration to lang 99c2ba4, PORTS.md section 0, IDIOMS.md | work | done 2026-12-19 (`c9b2b88`..`a85603a`); decisions in `doc/doubts.md` (D1 to D6); no state machine in the Atmos code (D4) |
 
 ## #1 The local remote points to `fsantanna/uv`
 
