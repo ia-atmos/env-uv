@@ -29,5 +29,6 @@ task Client (s, id) {
 pin srv = uv.tcp.listen("0.0.0.0", port)
 pin cs  = tasks()
 loop id {
-    spawn @cs Client(await uv.tcp.accept(srv), id)
+    pin conn = await uv.tcp.accept(srv)
+    spawn @cs Client(unpin conn, id)
 }
