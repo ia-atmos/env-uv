@@ -74,3 +74,14 @@ the options, the choice, and why.
   `post`, `silent` in `tst/http-01.atm`).
 - Why: the tests print what they read in order; a name per line says no
   more than its number.
+
+## D7. The method of an HTTP request, as a tag
+
+- What: the author asked (2026-12-20) to turn the strings that are a set
+  of cases into tags; the method comes from the client as text.
+- Options: (a) `to.tag(method, :name)`; (b) a tag only for the methods the
+  server knows, `:other` for the rest.
+- Choice: (b), `if words@0 ?? ("GET") => :GET => :other`.
+- Why: with (a), each new word that a client sends makes a tag, and tags
+  are limited (65535 roots): a client could stop the server. The paths of
+  the pages stay text, since they are an open set.
