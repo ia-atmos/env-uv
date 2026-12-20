@@ -11,7 +11,7 @@ task Client (s, id) {
             emit @:global :msg [from=id, text=line]
         }
     } with {
-        loop e on :msg -> filter \{ it.from != id } {
+        loop e on :msg until e.from != id {
             await uv.stream.write(s, to.string(e.from) ++ "> " ++ e.text ++ "\n")
         }
     }

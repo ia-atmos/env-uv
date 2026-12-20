@@ -120,7 +120,7 @@ task Client (s, id) {
         }
     } with {
         ;; from the others to this client
-        loop e on :msg -> filter \{ it.from != id } {
+        loop e on :msg until e.from != id {
             await uv.stream.write(s, to.string(e.from) ++ "> " ++ e.text ++ "\n")
         }
     }
