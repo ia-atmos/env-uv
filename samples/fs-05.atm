@@ -3,7 +3,7 @@
 ;; with `fs-03.txt.orig`, in Lua).
 
 do {
-    pin f = await uv.fs.open("/tmp/fs-03.txt", "w")
+    pin f = await uv.fs.open("/tmp/fs-03.txt", :write)
     loop in 20 {
         val n = await uv.fs.write(f, "abcdefghijklmnopqrstuvwxyz\n")
         assert(n == 27)

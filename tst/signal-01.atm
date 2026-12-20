@@ -42,5 +42,5 @@ await 10ms
 val ok, e = catch :error {
     uv.signal.send(999999, SIGUSR1)
 }
-print(ok, e.name)
+print(ok, tag(e))
 print "done"

@@ -9,13 +9,13 @@ val port = do {
 val ok1, e1 = catch :error {
     await uv.tcp.connect("127.0.0.1", port)
 }
-print(ok1, tag(e1), e1.name, e1.msg)
+print(ok1, tag(e1), e1.msg)
 
 ;; an invalid address
 val ok2, e2 = catch :error.EINVAL {
     uv.tcp.listen("not an ip", 80)
 }
-print(ok2, e2.name)
+print(ok2, tag(e2))
 
 ;; a port in use
 pin srv = uv.tcp.listen("127.0.0.1", 0)
@@ -23,7 +23,7 @@ val _, p = uv.tcp.addr(srv)
 val ok3, e3 = catch :error {
     uv.tcp.listen("127.0.0.1", p)
 }
-print(ok3, e3.name)
+print(ok3, tag(e3))
 
 ;; a closed handle, and what is not a handle
 uv.close(srv)

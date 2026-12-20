@@ -2,6 +2,6 @@ got	10
 first
 second
 got again
-false	ESRCH
+false	:error.ESRCH
 done
 exit 0

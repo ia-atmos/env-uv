@@ -1,0 +1,40 @@
+;; The modes of a file: a tag for what it is for, and `.read` or `.write`
+;; to go both ways. A mode that is not one of them is an error.
+
+val path = "../build/tst/fs-12.txt"
+
+do {
+    pin f = await uv.fs.open(path, :write)
+    await uv.fs.write(f, "one\n")
+}
+do {
+    pin f = await uv.fs.open(path, :append)
+    await uv.fs.write(f, "two\n")
+}
+do {
+    pin f = await uv.fs.open(path, :append.read)
+    uv.fs.seek(f, 0)
+    val first = await uv.fs.line(f)
+    print("append.read", first)
+    await uv.fs.write(f, "three\n")
+}
+do {
+    pin f = await uv.fs.open(path, :read.write)
+    await uv.fs.write(f, "ONE")
+    uv.fs.seek(f, 0)
+    val all = await uv.fs.read(f, 100)
+    print(all)
+}
+do {
+    pin f = await uv.fs.open(path, :write.read)
+    await uv.fs.write(f, "new")
+    uv.fs.seek(f, 0)
+    val all = await uv.fs.read(f, 100)
+    print("write.read", all)
+}
+
+val ok, e = catch true {
+    await uv.fs.open(path, "w")
+}
+print(ok, e)
+await uv.fs.unlink(path)

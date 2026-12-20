@@ -4,5 +4,5 @@
  |  env.atm:? (await)
  |  env.atm:? (call)
  v  env.atm:? (throw)
-==> :error.ENOENT [name="ENOENT", msg="no such file or directory"]
+==> :error.ENOENT [msg="no such file or directory"]
 exit 1

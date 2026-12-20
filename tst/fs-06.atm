@@ -6,7 +6,7 @@ import to
 
 val path = "../build/tst/fs-06.txt"
 do {
-    pin out = await uv.fs.open(path, "w")
+    pin out = await uv.fs.open(path, :write)
     loop in 20 {
         await uv.fs.write(out, "abcdefghijklmnopqrstuvwxyz\n")
     }

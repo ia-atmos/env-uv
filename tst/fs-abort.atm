@@ -33,7 +33,7 @@ do {
         set big = big ++ big
     }
     pin t = spawn {
-        pin f = await uv.fs.open("../build/tst/fs-abort.txt", "w")
+        pin f = await uv.fs.open("../build/tst/fs-abort.txt", :write)
         await :go
         await uv.fs.write(f, big)
         print "never"

@@ -40,9 +40,9 @@ print("a got", d2@0)
 
 ;; errors
 val ok1, e1 = catch :error { uv.udp.bind("not an ip", 0) }
-print(ok1, e1.name)
+print(ok1, tag(e1))
 val ok2, e2 = catch :error { uv.udp.bind("127.0.0.1", pa) }
-print(ok2, e2.name)
+print(ok2, tag(e2))
 spawn {
     await uv.udp.recv(a)
 }

@@ -32,7 +32,7 @@ do {
 val ok, e = catch :error {
     await uv.fs.open("/non/existent/path")
 }
-print(ok, e.name)
+print(ok, tag(e))
 
 ;; a task aborted by the time of the primary
 pin srv2 = uv.tcp.listen("127.0.0.1", 0)

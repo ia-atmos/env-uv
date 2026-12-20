@@ -1,6 +1,6 @@
 ;; ceu-libuv: samples/fs-09.ceu
 
-pin f = await uv.fs.open("/tmp/hello.txt", "w")
+pin f = await uv.fs.open("/tmp/hello.txt", :write)
 val str = "Hello World!\n"
 val n = await uv.fs.write(f, str)
 if n != #str {

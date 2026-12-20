@@ -1,0 +1,8 @@
+append.read	one
+ONE
+two
+three
+
+write.read	new
+false	invalid open : invalid mode
+exit 0

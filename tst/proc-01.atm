@@ -47,7 +47,7 @@ do {
 val ok, e = catch :error {
     uv.proc.spawn("no-such-program-here")
 }
-print(ok, e.name)
+print(ok, tag(e))
 
 ;; a process whose task is aborted is terminated
 pin t = spawn {

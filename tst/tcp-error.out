@@ -1,6 +1,6 @@
-false	:error.ECONNREFUSED	ECONNREFUSED	connection refused
-false	EINVAL
-false	EADDRINUSE
+false	:error.ECONNREFUSED	connection refused
+false	:error.EINVAL
+false	:error.EADDRINUSE
 false	invalid stream : closed
 false	invalid stream
 false	invalid stream : busy

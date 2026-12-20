@@ -6,7 +6,7 @@ b got	[msg 1]
 b got	[msg 2]
 b got	[]
 a got	again
-false	EINVAL
-false	EADDRINUSE
+false	:error.EINVAL
+false	:error.EADDRINUSE
 false	invalid udp : busy
 exit 0

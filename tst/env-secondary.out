@@ -1,6 +1,6 @@
 hello 0
 hello 1
 hello 2
-false	ENOENT
+false	:error.ENOENT
 done
 exit 0

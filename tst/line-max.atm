@@ -20,7 +20,7 @@ print(line4)
 val ok, e = catch :error {
     await uv.stream.line(c)
 }
-print(ok, e.name, e.msg)
+print(ok, tag(e), e.msg)
 
 ;; a limit of its own
 pin c2 = await uv.tcp.connect(ip, port)
@@ -29,18 +29,18 @@ print(line3)
 val ok2, e2 = catch :error.E2BIG {
     await uv.stream.line(c2, 1000)
 }
-print(ok2, e2.name)
+print(ok2, tag(e2))
 
 ;; the same in a file
 do {
-    pin out = await uv.fs.open("../build/tst/line-max.txt", "w")
+    pin out = await uv.fs.open("../build/tst/line-max.txt", :write)
     await uv.fs.write(out, "0123456789\nabc")
 }
 pin f = await uv.fs.open("../build/tst/line-max.txt")
 val ok3, e3 = catch :error.E2BIG {
     await uv.fs.line(f, 5)
 }
-print(ok3, e3.name)
+print(ok3, tag(e3))
 val line2 = await uv.fs.line(f, 10)
 print(line2)
 val line = await uv.fs.line(f)

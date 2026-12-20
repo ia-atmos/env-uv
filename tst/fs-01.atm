@@ -9,5 +9,5 @@ val ok, e = catch :error {
     print "open ok"
 }
 if !ok {
-    print("open error: " ++ e.name)
+    print("open error:", tag(e))
 }

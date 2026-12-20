@@ -35,4 +35,4 @@ do {
 val ok, e = catch :error {
     await uv.pipe.connect("../build/tst/no-such.sock")
 }
-print(ok, e.name)
+print(ok, tag(e))

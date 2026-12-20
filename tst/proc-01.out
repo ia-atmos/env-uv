@@ -8,6 +8,6 @@ code	0
 pid	true
 killed	9
 cwd	/
-false	ENOENT
+false	:error.ENOENT
 aborted
 exit 0
