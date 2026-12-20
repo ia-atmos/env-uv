@@ -14,6 +14,9 @@ the options, the choice, and why.
 - Choice: (b), `ips -> iter.v -> any \{ is.deep(it, ...) } -> run`.
 - Why: it keeps the meaning without a change of the language; reported to
   `atmos` as a silent item missing from MIGRATE.md.
+- Later (2026-12-20, lang sub, MIGRATE 9): `??` and `is.in` compare texts
+  by content again; the test is back to `is.in`, and the `is.deep` of the
+  review went back to `??`.
 
 ## D2. Flags in the C of the binding
 
