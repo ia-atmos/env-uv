@@ -144,7 +144,7 @@ A file is read and written as a stream, with a position:
 
 ```
 pin src = await uv.fs.open("in.txt")
-pin dst = await uv.fs.open("out.txt", "w")
+pin dst = await uv.fs.open("out.txt", :write)
 loop {
     val line = await uv.fs.line(src)
     until line == nil
@@ -248,7 +248,7 @@ val ok, e = catch :error {
     ...
 }
 if !ok {
-    print("open error: " ++ e.name)     ;; --> open error: ENOENT
+    print("open error:", tag(e))        ;; --> open error:  :error.ENOENT
 }
 ```
 

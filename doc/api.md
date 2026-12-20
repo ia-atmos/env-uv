@@ -104,7 +104,7 @@ file: another one raises `invalid stream : busy` or `invalid file : busy`.
 An error of libuv is a throw of a table tagged with its name:
 
 ```
-:error.ECONNREFUSED [name="ECONNREFUSED", msg="connection refused"]
+:error.ECONNREFUSED [msg="connection refused"]
 ```
 
 ```
@@ -113,11 +113,12 @@ val ok, e = catch :error {               ;; any error of libuv
     ...
 }
 if !ok {
-    print(e.name, e.msg)
+    print(tag(e), e.msg)          ;; --> :error.ECONNREFUSED  connection refused
 }
 ```
 
 `catch :error.ECONNREFUSED {...}` catches a single error.
+The tag is the name of the error, and `msg` is text for people.
 The names are those of libuv with no `UV_`: `EOF`, `ENOENT`, `EADDRINUSE`,
 `ECONNRESET`, `EAI_NONAME`, and so on.
 
@@ -242,7 +243,7 @@ program).
 
 | Operation | Result |
 |-----------|--------|
-| `await uv.fs.open(path, [mode], [perm])` | a file. The mode is `"r"` (default), `"w"` (create and truncate), or `"a"` (create and append), with an optional `"+"` to read and write, as `fopen`. The permissions of a new file default to `0644`. |
+| `await uv.fs.open(path, [mode], [perm])` | a file. The mode is a tag: `:read` (default), `:write` (create and truncate), or `:append` (create and append), with `.read` or `.write` to go both ways (`:read.write`, `:write.read`, `:append.read`), as `fopen`'s `r`, `w`, `a`, and `+`. The permissions of a new file default to `0644`. |
 | `await uv.fs.read(f)` | the next bytes, as a string (at most 64K) |
 | `await uv.fs.read(f, n)` | exactly `n` bytes |
 | `await uv.fs.line(f, [max])` | a line, with no `"\n"`, of at most `max` bytes (default 64K): a longer one is the error `:error.E2BIG` |
@@ -253,7 +254,7 @@ program).
 | `await uv.fs.unlink(path)` | removes a file |
 
 A file has one position, which reads and writes advance. A file open with
-`"a"` always writes at its end.
+`:append` always writes at its end.
 
 At the end of the file, a read evaluates to what is left, if any, and then
 to `nil`. A later read tries again, since a file may grow.
