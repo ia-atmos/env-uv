@@ -58,6 +58,7 @@ session, taken in order, never reused or renumbered; from another session,
 | #37 | Excerpt, idiomatic: an operation awaits at its own handle, where only its callback reaches (`env.atm:1395`, `await @r :done`) | excerpt of #36 | shown 2026-12-17 |
 | #38 | Excerpt, bad: each struct keeps a copy of its own native value (`AVal self`) only so that its C callback has a place to emit at (`env.atm:250`) | excerpt of #36 | shown 2026-12-17; better if the runtime gave the native value of a C pointer |
 | #39 | General review asked by the author via `atmos` (2026-12-19): migration to lang 99c2ba4, PORTS.md section 0, IDIOMS.md | work | done 2026-12-19 (`c9b2b88`..`a85603a`); decisions in `doc/doubts.md` (D1 to D6); no state machine in the Atmos code (D4) |
+| #40 | Strings that are a set of cases become tags (the author, 2026-12-20: "Sempre desconfio de strings", then "Todos") | work | done 2026-12-20: file modes (`43c2f68`), the name of an error (its tag), the HTTP method (`f4c5686`, D7) |
 
 ## #1 The local remote points to `fsantanna/uv`
 
