@@ -5,7 +5,7 @@
 ;; Test: port 0, 100ms (the original: 10s), and a client for each server,
 ;; which sends two lines in three pieces.
 
-import to, is
+import to
 
 pin srv0 = uv.tcp.listen("127.0.0.1", 0)
 pin srv1 = uv.tcp.listen("127.0.0.1", 0)
@@ -64,7 +64,7 @@ task Test (port) {
         until buf == nil
         set all = all ++ buf
     }
-    print("[test]", is.deep(all, "one line\ntwo lines\n"))
+    print("[test]", all ?? ("one line\ntwo lines\n"))
 }
 await Test(PORT0)
 await Test(PORT1)

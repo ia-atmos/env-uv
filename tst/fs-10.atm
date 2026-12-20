@@ -3,8 +3,6 @@
 ;; Test: the files are in build/, the source is written here, and the
 ;; copy is compared in the program (the original compares in Lua).
 
-import is
-
 val src = "../build/tst/fs-10-src.txt"
 val dst = "../build/tst/fs-10-dst.txt"
 do {
@@ -41,6 +39,6 @@ do {
 
 val a = await All(src)
 val b = await All(dst)
-assert(is.deep(a, b))
+assert(a ?? b)
 print(#b)
 print "DONE"

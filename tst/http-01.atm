@@ -2,7 +2,7 @@
 ;; not exist, a method that is not GET, and a client that sends nothing
 ;; (its connection ends at the timeout, here shortened).
 
-import iter, to, is
+import iter, to
 
 func page (path) {
     pin pages = &[
@@ -10,7 +10,7 @@ func page (path) {
         ["/hello", "text/plain", "hello\n"],
     ]
     loop _,p in pages {
-        if is.deep(p@0, path) {
+        if p@0 ?? path {
             return p
         }
     }
@@ -32,14 +32,14 @@ task Request (s) {
     }
     loop {
         val h = await uv.stream.line(s, 8192)
-        until (h == nil) || is.deep(h, "") || is.deep(h, "\r")
+        until (h == nil) || (h ?? ("")) || (h ?? ("\r"))
     }
     ;; "GET /path HTTP/1.1"
     pin words = (first, " ") -> iter.slices -> filter \{ #it > 0 } -> vector -> run
     val method, path = words@0, words@1
     val p = page(path)
     ifs {
-        !is.deep(method, "GET") => answer("405 Method Not Allowed", "text/plain", "only GET\n")
+        method !? ("GET") => answer("405 Method Not Allowed", "text/plain", "only GET\n")
         p == nil                => answer("404 Not Found", "text/plain", "not found\n")
         else                    => answer("200 OK", p@1, p@2)
     }

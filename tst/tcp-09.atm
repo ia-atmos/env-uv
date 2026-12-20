@@ -5,7 +5,7 @@
 ;; `cat samples/fs-01.txt | nc localhost 7000`), which sends the numbers
 ;; from 1 to 10000, one per line, and checks what comes back.
 
-import to, is
+import to
 
 task Client (client) {
     loop {
@@ -34,7 +34,7 @@ pin tst = spawn {
             until buf == nil
             set all = all ++ buf
         }
-        print("[test]", #all, is.deep(all, file))
+        print("[test]", #all, all ?? file)
     }
 }
 

@@ -1,10 +1,9 @@
 ;; Names: the addresses of a name, and a connection by name.
 
-import is, iter
+import is
 
 val ips = await uv.dns.lookup("localhost")
-print(type(ips), #ips > 0,
-    ips -> iter.v -> any \{ is.deep(it, "127.0.0.1") || is.deep(it, "::1") } -> run)
+print(type(ips), #ips > 0, is.in("127.0.0.1", ips) || is.in("::1", ips))
 
 ;; a name that does not exist
 val ok, e = catch :error {
