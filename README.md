@@ -39,6 +39,7 @@ print(line)
 The directory has the binding, [`env.atm`](env.atm), and what its build
 needs, [`env.cfg`](env.cfg): libuv, found with `pkg-config`.
 
+It is tested with the commit of the Atmos compiler in [`lang.pin`](lang.pin).
 It needs the Atmos compiler, `pkg-config`, and libuv with its headers
 (`libuv1-dev` in Debian and Ubuntu; developed with libuv 1.48).
 
