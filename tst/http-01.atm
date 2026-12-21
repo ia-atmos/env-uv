@@ -32,7 +32,7 @@ task Request (s) {
     }
     loop {
         val h = await uv.stream.line(s, 8192)
-        until (h == nil) || (h ?? ("")) || (h ?? ("\r"))
+        until (h == nil) || (#h == 0) || (h ?? ("\r"))
     }
     ;; "GET /path HTTP/1.1"
     pin words = (first, " ") -> iter.slices -> filter \{ #it > 0 } -> vector -> run
