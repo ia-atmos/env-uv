@@ -186,7 +186,7 @@ any:
 pin u = uv.udp.bind("0.0.0.0", 9000)
 loop {
     val d = await uv.udp.recv(u)            ;; [data, ip, port]
-    await uv.udp.send(u, d@1, d@2, "echo: " ++ d@0)
+    await uv.udp.send(u, d[1], d[2], "echo: " ++ d[0])
 }
 ```
 

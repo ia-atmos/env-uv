@@ -81,7 +81,7 @@ the options, the choice, and why.
   of cases into tags; the method comes from the client as text.
 - Options: (a) `to.tag(method, :name)`; (b) a tag only for the methods the
   server knows, `:other` for the rest.
-- Choice: (b), `if words@0 ?? ("GET") => :GET => :other`.
+- Choice: (b), `if words[0] ?? ("GET") => :GET => :other`.
 - Why: with (a), each new word that a client sends makes a tag, and tags
   are limited (65535 roots): a client could stop the server. The paths of
   the pages stay text, since they are an open set.

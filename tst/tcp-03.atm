@@ -31,12 +31,12 @@ task Test (id, srv) {
     val ip, port = uv.tcp.addr(srv)
     pin c = await uv.tcp.connect(ip, port)
     await uv.stream.write(c, to.stringf("hello from %d", id))
-    set log@id = await uv.stream.read(c)
+    set log[id] = await uv.stream.read(c)
 }
 spawn Test(0, srv1)
 spawn Test(1, srv2)
 
 print "I will terminate after 100ms..."
 await 100ms
-print("[test]", log@0, log@1)
+print("[test]", log[0], log[1])
 print "DONE!"

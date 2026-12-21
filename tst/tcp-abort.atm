@@ -86,11 +86,11 @@ do {
     }
     pin ss = []
     loop in 3 {
-        set ss@+ = await uv.tcp.accept(srv)
+        set ss[+] = await uv.tcp.accept(srv)
     }
     abort cs
     loop i in 3 {
-        val buf = await uv.stream.read(ss@i)
+        val buf = await uv.stream.read(ss[i])
         print("pool", i, buf)
     }
 }

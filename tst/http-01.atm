@@ -10,7 +10,7 @@ func page (path) {
         ["/hello", "text/plain", "hello\n"],
     ]
     loop _,p in pages {
-        if p@0 ?? path {
+        if p[0] ?? path {
             return p
         }
     }
@@ -38,12 +38,12 @@ task Request (s) {
     pin words = (first, " ") -> iter.slices -> filter \{ #it > 0 } -> vector -> run
     ;; the method as a tag, for the ones this server knows: a text from a
     ;; client makes no tag
-    val method = if words@0 ?? ("GET") => :GET => :other
-    val p = page(words@1)
+    val method = if words[0] ?? ("GET") => :GET => :other
+    val p = page(words[1])
     ifs {
         method != :GET => answer("405 Method Not Allowed", "text/plain", "only GET\n")
         p == nil       => answer("404 Not Found", "text/plain", "not found\n")
-        else           => answer("200 OK", p@1, p@2)
+        else           => answer("200 OK", p[1], p[2])
     }
 }
 
