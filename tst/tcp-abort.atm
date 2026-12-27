@@ -79,10 +79,10 @@ do {
 do {
     pin cs = tasks()
     loop in 3 {
-        spawn @cs (task () {
+        spawn @cs {
             pin c = await uv.tcp.connect(ip, port)
             await uv.stream.read(c)
-        }) ()
+        }
     }
     pin ss = []
     loop in 3 {
